@@ -90,6 +90,38 @@ $action = new DeletePartner();
 $action->handle($partner);
 ```
 
+### Bundle controllers and views
+
+The bundle separates shared (`Base`), `Admin`, and `Frontend` controller behavior
+under `Marktic\Partners\Bundle\Controllers`. Use the matching model trait in a
+controller extending your application's controller base:
+
+```php
+class PartnersController extends YourAdminController
+{
+    use \Marktic\Partners\Bundle\Controllers\Admin\PartnersControllerTrait;
+}
+```
+
+Admin traits are available for partners, categories, sites, and site items. They
+select the forms in `Bundle\Forms\Admin` and register the admin and shared base
+view paths automatically, preserving the parent controller's view paths.
+
+For frontend partner listings, use
+`Bundle\Controllers\Frontend\PartnersControllerTrait`; it provides the index
+action and registers frontend and base views. The repository must be configured
+on your application's controller as usual.
+
+Custom controllers can instead use the `AbstractControllerTrait` in `Base`,
+`Admin`, or `Frontend` to register the corresponding view paths and form behavior.
+Views are available both normally and through the `MarkticPartners` namespace,
+for example `MarkticPartners::/mkt_partners-partners/index`. Frontend templates
+also include `logo-inline`, `logo-list`, and `logo-carousel`.
+
+The service provider registers translations from `resources/lang`. Translation
+files use full, flat keys such as `mkt_partners-partners.labels.title` and
+`mkt_partners-frontend.partners.empty`.
+
 ## Database Tables
 
 | Table | Description |

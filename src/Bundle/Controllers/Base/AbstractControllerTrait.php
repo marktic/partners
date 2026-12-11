@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Marktic\Partners\Bundle\Controllers\Base;
 
+use ByTIC\Controllers\Behaviors\HasForms;
+use Marktic\Partners\Bundle\Library\View\ViewUtility;
 use Nip\Controllers\Response\ResponsePayload;
 use Nip\View\View;
 
@@ -13,6 +15,7 @@ use Nip\View\View;
 trait AbstractControllerTrait
 {
     use \Nip\Controllers\Traits\AbstractControllerTrait;
+    use HasForms;
 
     public function registerViewPaths(View $view): void
     {
@@ -20,5 +23,8 @@ trait AbstractControllerTrait
         $this->registerViewPathsPartners($view);
     }
 
-    abstract protected function registerViewPathsPartners(View $view): void;
+    protected function registerViewPathsPartners(View $view): void
+    {
+        ViewUtility::registerViewPaths($view);
+    }
 }

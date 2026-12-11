@@ -12,6 +12,8 @@ use Nip\Controllers\Response\ResponsePayload;
  */
 trait PartnersControllerTrait
 {
+    use AbstractControllerTrait;
+
     protected function indexPrepareItems($items)
     {
         parent::indexPrepareItems($items);

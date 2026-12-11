@@ -11,6 +11,8 @@ use Nip\Controllers\Response\ResponsePayload;
  */
 trait PartnersControllerTrait
 {
+    use AbstractControllerTrait;
+
     public function index()
     {
         $items = $this->getRepository()->newQuery()->orderBy('name')->all();

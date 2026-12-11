@@ -8,6 +8,8 @@ use Marktic\Partners\Bundle\Forms\Admin\SiteItems\DetailsForm;
 
 trait SiteItemsControllerTrait
 {
+    use AbstractControllerTrait;
+
     protected function indexPrepareItems($items)
     {
         parent::indexPrepareItems($items);
