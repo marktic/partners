@@ -9,7 +9,7 @@ use Marktic\Partners\Partners\Models\Partner;
         <?php $url = $item->url ?: ($item->metadata['website'] ?? null); ?>
         <li>
             <?php if ($url): ?><a href="<?= htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener"><?php endif; ?>
-                <?php $logo = $item->metadata['logo'] ?? null; ?>
+                <?php $logo = $item->getLogoUrl(); ?>
                 <?php if ($logo): ?>
                     <img src="<?= htmlspecialchars((string) $logo, ENT_QUOTES, 'UTF-8'); ?>" alt="<?= htmlspecialchars((string) ($item->label ?: $item->name), ENT_QUOTES, 'UTF-8'); ?>" />
                 <?php else: ?>

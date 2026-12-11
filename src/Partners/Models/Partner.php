@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Marktic\Partners\Partners\Models;
 
+use ByTIC\MediaLibrary\HasMedia\HasMediaTrait;
+use ByTIC\MediaLibrary\HasMedia\Interfaces\HasMedia;
 use Marktic\Partners\AbstractBase\Models\HasMetadata\RecordHasMetadataTrait;
 use Marktic\Partners\AbstractBase\Models\PartnersRecord;
 
@@ -20,7 +22,17 @@ use Marktic\Partners\AbstractBase\Models\PartnersRecord;
  * @property int    $id_category
  * @property array  $metadata
  */
-class Partner extends PartnersRecord
+class Partner extends PartnersRecord implements HasMedia
 {
+    use HasMediaTrait;
     use RecordHasMetadataTrait;
+
+    public function getLogoUrl(): ?string
+    {
+        if ($this->hasLogo()) {
+            return $this->getLogo()->getFullUrl();
+        }
+
+        return $this->metadata['logo'] ?? null;
+    }
 }

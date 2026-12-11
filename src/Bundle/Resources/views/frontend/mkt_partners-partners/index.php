@@ -9,7 +9,7 @@ use Marktic\Partners\Partners\Models\Partner;
 <?php endif; ?>
 <div class="partners-grid">
     <?php foreach ($items as $item): ?>
-        <?php $logo = $item->metadata['logo'] ?? null; ?>
+        <?php $logo = $item->getLogoUrl(); ?>
         <?php $url = $item->url ?: ($item->metadata['website'] ?? null); ?>
         <div class="partner-item">
             <?php if ($logo): ?>

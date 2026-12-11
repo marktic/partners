@@ -118,9 +118,39 @@ Views are available both normally and through the `MarkticPartners` namespace,
 for example `MarkticPartners::/mkt_partners-partners/index`. Frontend templates
 also include `logo-inline`, `logo-list`, and `logo-carousel`.
 
-The service provider registers translations from `resources/lang`. Translation
-files use full, flat keys such as `mkt_partners-partners.labels.title` and
+Like `marktic/faq`, the service provider uses
+`ByTIC\PackageBase\ServiceProviders\HasTranslationsTrait`, inherited from
+`BaseBootableServiceProvider`, to register translations from `resources/lang`
+during boot. The host must register the translator and `translation.languages`
+services before booting the provider. Translation files use full, flat keys
+such as `mkt_partners-partners.labels.title` and
 `mkt_partners-frontend.partners.empty`.
+
+### Partner logos
+
+Partner logos use `bytic/media-library-module` and the MediaLibrary `logos`
+collection. The partner edit page includes the module's gallery, crop/upload
+dialog, delete and default-logo controls. Save a new partner before uploading
+its logos.
+
+Register the host application's assets, filesystem, and media services,
+including `ByTIC\MediaLibrary\MediaLibraryServiceProvider` and
+`ByTIC\MediaLibraryModule\MediaLibraryModuleServiceProvider`. Run MediaLibrary's
+migrations and configure its filesystem disk and an image driver (GD or Imagick).
+The module loads its bundled assets unless a `media-library` Webpack entry is
+available; the host layout must render the registered assets.
+
+On the application's admin async partner controller, use
+`Marktic\Partners\Bundle\Controllers\Admin\Async\PartnersControllerTrait`.
+It supplies the media module's upload, delete and default-logo endpoints.
+The host controller must resolve the partner with `getModelFromRequest()` and
+apply its usual authentication, authorization and request protection. Its
+`AsyncUploadGallery`, `AsyncRemoveMediaItem`, and `AsyncSetDefaultMediaItem`
+routes must match the URLs returned by the partner's `compileURL()` method.
+
+All frontend logo templates use `$partner->getLogoUrl()`, preferring the default
+logo in the `logos` collection. Existing `metadata['logo']` URLs remain supported
+when no media-library logo is present.
 
 ## Database Tables
 
