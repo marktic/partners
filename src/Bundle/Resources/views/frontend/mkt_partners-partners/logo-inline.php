@@ -7,7 +7,7 @@ use Marktic\Partners\Partners\Models\Partner;
 <div class="partner-logo-inline">
     <?php foreach ($items as $item): ?>
         <?php $url = $item->url ?: ($item->metadata['website'] ?? null); ?>
-        <?php $logo = $item->metadata['logo'] ?? null; ?>
+        <?php $logo = $item->getLogoUrl(); ?>
         <?php if ($logo): ?>
             <?php if ($url): ?><a href="<?= htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener"><?php endif; ?>
                 <img src="<?= htmlspecialchars((string) $logo, ENT_QUOTES, 'UTF-8'); ?>" alt="<?= htmlspecialchars((string) ($item->label ?: $item->name), ENT_QUOTES, 'UTF-8'); ?>" />

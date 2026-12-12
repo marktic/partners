@@ -31,9 +31,4 @@ class PartnersServiceProvider extends BaseBootableServiceProvider
     protected function registerCommands(): void
     {
     }
-
-    public function boot(): void
-    {
-        parent::boot();
-    }
 }

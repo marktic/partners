@@ -6,3 +6,5 @@ declare(strict_types=1);
     'AdminBase::/abstract/edit',
     ['add' => true]
 ); ?>
+
+<?= $this->load('MarkticPartners::/mkt_partners-partners/modules/item/logos', ['item' => $this->item]); ?>

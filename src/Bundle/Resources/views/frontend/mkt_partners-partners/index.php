@@ -4,9 +4,12 @@ use Marktic\Partners\Partners\Models\Partner;
 
 /** @var Partner[] $items */
 ?>
+<?php if (count($items) === 0): ?>
+    <?= $this->load('/partials/empty', ['message' => translator()->trans('mkt_partners-partners.messages.dnx')]); ?>
+<?php endif; ?>
 <div class="partners-grid">
     <?php foreach ($items as $item): ?>
-        <?php $logo = $item->metadata['logo'] ?? null; ?>
+        <?php $logo = $item->getLogoUrl(); ?>
         <?php $url = $item->url ?: ($item->metadata['website'] ?? null); ?>
         <div class="partner-item">
             <?php if ($logo): ?>
