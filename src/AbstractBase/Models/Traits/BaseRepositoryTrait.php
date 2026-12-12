@@ -10,6 +10,7 @@ use Marktic\Partners\AbstractBase\Models\Timestampable\TimestampableManagerTrait
 trait BaseRepositoryTrait
 {
     use HasFormsRecordsTrait;
+    use \ByTIC\Records\Behaviors\I18n\I18nRecordsTrait;
     use TimestampableManagerTrait;
     use HasDatabaseConnectionTrait;
 

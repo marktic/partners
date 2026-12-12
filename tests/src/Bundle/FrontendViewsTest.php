@@ -40,7 +40,7 @@ class FrontendViewsTest extends TestCase
             $html = $view->render('MarkticPartners::/mkt_partners-partners/index', ['items' => []]);
 
             self::assertStringContainsString('No partners found.', $html);
-            self::assertStringNotContainsString('mkt_partners-frontend.partners.empty', $html);
+            self::assertStringNotContainsString('mkt_partners-partners.messages.dnx', $html);
         } finally {
             if ($hadTranslator) {
                 $container->set('translator', $previousTranslator);

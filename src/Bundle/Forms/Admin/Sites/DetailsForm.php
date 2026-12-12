@@ -14,7 +14,7 @@ class DetailsForm extends FormModel
 
         $this->setAttrib('id', 'mkt-partners-site-form');
 
-        $this->addInput('name', translator()->trans('name'), true);
+        $this->addInput('name', translator()->trans('mkt_partners-sites.fields.name'), true);
 
         $this->addButton('save', translator()->trans('submit'));
     }

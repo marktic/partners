@@ -16,8 +16,8 @@ class DetailsForm extends FormModel
 
         $this->setAttrib('id', 'mkt-partners-category-form');
 
-        $this->addInput('name', translator()->trans('name'), true);
-        $this->addSelect('id_site', translator()->trans('site'), false, $this->siteOptions());
+        $this->addInput('name', translator()->trans('mkt_partners-categories.fields.name'), true);
+        $this->addSelect('id_site', translator()->trans('mkt_partners-categories.fields.id_site'), false, $this->siteOptions());
 
         $this->addButton('save', translator()->trans('submit'));
     }

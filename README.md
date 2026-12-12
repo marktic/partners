@@ -124,7 +124,12 @@ Like `marktic/faq`, the service provider uses
 during boot. The host must register the translator and `translation.languages`
 services before booting the provider. Translation files use full, flat keys
 such as `mkt_partners-partners.labels.title` and
-`mkt_partners-frontend.partners.empty`.
+`mkt_partners-partners.messages.dnx`. Each model has one controller-named file.
+Repositories inherit `ByTIC\Records\Behaviors\I18n\I18nRecordsTrait`, so
+`getLabel('title')`, `getMessage('dnx')`, and `translate('fields.name')` use the
+repository's controller as their translation root. Form field labels use those
+same model-prefixed keys. The partners file also includes the shared `logos.*`
+aliases required by the media module.
 
 ### Partner logos
 

@@ -18,10 +18,10 @@ class DetailsForm extends FormModel
 
         $this->setAttrib('id', 'mkt-partners-site-item-form');
 
-        $this->addSelect('id_partner', translator()->trans('partner'), true, $this->partnerOptions());
-        $this->addSelect('id_site', translator()->trans('site'), true, $this->siteOptions());
-        $this->addSelect('id_category', translator()->trans('category'), true, $this->categoryOptions());
-        $this->addInput('label', translator()->trans('label'), true);
+        $this->addSelect('id_partner', translator()->trans('mkt_partners-site-items.fields.id_partner'), true, $this->partnerOptions());
+        $this->addSelect('id_site', translator()->trans('mkt_partners-site-items.fields.id_site'), true, $this->siteOptions());
+        $this->addSelect('id_category', translator()->trans('mkt_partners-site-items.fields.id_category'), true, $this->categoryOptions());
+        $this->addInput('label', translator()->trans('mkt_partners-site-items.fields.label'), true);
 
         $this->addButton('save', translator()->trans('submit'));
     }
