@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Marktic\Partners\Tests\Bundle;
 
 use ByTIC\MediaLibrary\Collections\Collection;
-use Marktic\Partners\Bundle\Controllers\Admin\Async\PartnersControllerTrait;
+use Marktic\Partners\Bundle\Admin\Controllers\Async\PartnersControllerTrait;
 use Marktic\Partners\Partners\Models\Partner;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;

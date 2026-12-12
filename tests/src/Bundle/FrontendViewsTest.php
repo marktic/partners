@@ -7,7 +7,7 @@ namespace Marktic\Partners\Tests\Bundle;
 use ByTIC\MediaLibrary\Collections\Collection;
 use ByTIC\MediaLibrary\Media\Media;
 use ByTIC\MediaLibrary\MediaRepository\MediaRepository;
-use Marktic\Partners\Bundle\Library\View\ViewUtility;
+use Marktic\Partners\Bundle\Base\Library\View\ViewUtility;
 use Marktic\Partners\Partners\Models\Partner;
 use Marktic\Partners\PartnersServiceProvider;
 use Nip\Container\Container;

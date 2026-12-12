@@ -92,23 +92,27 @@ $action->handle($partner);
 
 ### Bundle controllers and views
 
-The bundle separates shared (`Base`), `Admin`, and `Frontend` controller behavior
-under `Marktic\Partners\Bundle\Controllers`. Use the matching model trait in a
-controller extending your application's controller base:
+The bundle is split into `Bundle\Base`, `Bundle\Admin`, and `Bundle\Frontend`,
+each holding its own `Controllers` (and `Forms`). All forms extend
+`Marktic\Partners\Bundle\Base\Forms\FormModel`, which extends
+`\Nip\Form\FormModel`. Existing integrations using `Bundle\Controllers\Admin`,
+`Bundle\Controllers\Frontend`, or `Bundle\Forms\Admin` must update their imports
+to the new namespaces. Use the matching model trait in a controller extending
+your application's controller base:
 
 ```php
 class PartnersController extends YourAdminController
 {
-    use \Marktic\Partners\Bundle\Controllers\Admin\PartnersControllerTrait;
+    use \Marktic\Partners\Bundle\Admin\Controllers\PartnersControllerTrait;
 }
 ```
 
 Admin traits are available for partners, categories, sites, and site items. They
-select the forms in `Bundle\Forms\Admin` and register the admin and shared base
+select the forms in `Bundle\Admin\Forms` and register the admin and shared base
 view paths automatically, preserving the parent controller's view paths.
 
 For frontend partner listings, use
-`Bundle\Controllers\Frontend\PartnersControllerTrait`; it provides the index
+`Bundle\Frontend\Controllers\PartnersControllerTrait`; it provides the index
 action and registers frontend and base views. The repository must be configured
 on your application's controller as usual.
 
@@ -126,10 +130,11 @@ services before booting the provider. Translation files use full, flat keys
 such as `mkt_partners-partners.labels.title` and
 `mkt_partners-partners.messages.dnx`. Each model has one controller-named file.
 Repositories inherit `ByTIC\Records\Behaviors\I18n\I18nRecordsTrait`, so
-`getLabel('title')`, `getMessage('dnx')`, and `translate('fields.name')` use the
-repository's controller as their translation root. Form field labels use those
-same model-prefixed keys. The partners file also includes the shared `logos.*`
-aliases required by the media module.
+`getLabel('title')`, `getMessage('dnx')`, and `translate('labels.name')` use the
+repository's controller as their translation root. Forms translate through their
+model with `getModelLabel('name')` (`{controller}.labels.name`) and
+`getModelMessage('submit')` (`{controller}.messages.form.submit`). The partners
+file also includes the shared `logos.*` aliases required by the media module.
 
 ### Partner logos
 
@@ -146,7 +151,7 @@ The module loads its bundled assets unless a `media-library` Webpack entry is
 available; the host layout must render the registered assets.
 
 On the application's admin async partner controller, use
-`Marktic\Partners\Bundle\Controllers\Admin\Async\PartnersControllerTrait`.
+`Marktic\Partners\Bundle\Admin\Controllers\Async\PartnersControllerTrait`.
 It supplies the media module's upload, delete and default-logo endpoints.
 The host controller must resolve the partner with `getModelFromRequest()` and
 apply its usual authentication, authorization and request protection. Its

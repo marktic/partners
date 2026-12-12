@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Marktic\Partners\Tests\Bundle;
 
+use Marktic\Partners\Bundle\Admin\Forms\Partners\DetailsForm;
+use Marktic\Partners\Bundle\Base\Forms\FormModel;
 use Marktic\Partners\Categories\Models\Categories;
+use Marktic\Partners\Partners\Models\Partner;
 use Marktic\Partners\Partners\Models\Partners;
 use Marktic\Partners\PartnersServiceProvider;
 use Marktic\Partners\SiteItems\Models\SiteItems;
@@ -40,8 +43,39 @@ class ModelTranslationsTest extends TestCase
             self::assertSame($message, $repository->getMessage('add', [], null));
             self::assertSame(
                 $field,
-                $repository->translate($repository instanceof SiteItems ? 'fields.label' : 'fields.name', [], null)
+                $repository->translate($repository instanceof SiteItems ? 'labels.label' : 'labels.name', [], null)
             );
         }
+    }
+
+    public function test_forms_translate_labels_and_messages_through_their_model(): void
+    {
+        $translator = new Translator('en');
+        $translator->addLoader('php', new PhpFileLoader());
+        $container = new Container();
+        $container->set('translator', $translator);
+        $container->set('translation.languages', ['en']);
+        $provider = new PartnersServiceProvider();
+        $provider->setContainer($container);
+        $provider->boot();
+
+        $repository = new Partners();
+        $repository->setTranslator($translator);
+        $partner = new Partner();
+        $partner->setManager($repository);
+
+        $form = new class extends DetailsForm {
+            protected function categoryOptions(): array
+            {
+                return [];
+            }
+        };
+        $form->setModel($partner);
+        $form->initializeIfNotInitialized();
+
+        self::assertInstanceOf(FormModel::class, $form);
+        self::assertSame('Name', $form->getElement('name')->getLabel());
+        self::assertSame('Category', $form->getElement('id_category')->getLabel());
+        self::assertSame('Save', $form->getButton('save')->getLabel());
     }
 }

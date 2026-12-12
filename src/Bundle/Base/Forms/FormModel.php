@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Library\Form;
+namespace Marktic\Partners\Bundle\Base\Forms;
 
 abstract class FormModel extends \Nip\Form\FormModel
 {

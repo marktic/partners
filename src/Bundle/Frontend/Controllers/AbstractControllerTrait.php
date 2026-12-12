@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Controllers\Admin;
+namespace Marktic\Partners\Bundle\Frontend\Controllers;
 
-use Marktic\Partners\Bundle\Library\View\ViewUtility;
+use Marktic\Partners\Bundle\Base\Library\View\ViewUtility;
 use Nip\Controllers\Response\ResponsePayload;
 use Nip\View\View;
 
@@ -13,10 +13,10 @@ use Nip\View\View;
  */
 trait AbstractControllerTrait
 {
-    use \Marktic\Partners\Bundle\Controllers\Base\AbstractControllerTrait;
+    use \Marktic\Partners\Bundle\Base\Controllers\AbstractControllerTrait;
 
     protected function registerViewPathsPartners(View $view): void
     {
-        ViewUtility::registerViewPaths($view, 'admin');
+        ViewUtility::registerViewPaths($view, 'frontend');
     }
 }

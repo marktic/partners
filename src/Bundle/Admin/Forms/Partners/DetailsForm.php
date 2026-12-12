@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Forms\Admin\Partners;
+namespace Marktic\Partners\Bundle\Admin\Forms\Partners;
 
-use Marktic\Partners\Bundle\Library\Form\FormModel;
+use Marktic\Partners\Bundle\Base\Forms\FormModel;
 use Marktic\Partners\Categories\Models\Category;
 use Marktic\Partners\Utility\PartnersModels;
 
@@ -16,12 +16,12 @@ class DetailsForm extends FormModel
 
         $this->setAttrib('id', 'mkt-partners-partner-form');
 
-        $this->addInput('name', translator()->trans('mkt_partners-partners.fields.name'), true);
-        $this->addInput('label', translator()->trans('mkt_partners-partners.fields.label'));
-        $this->addInput('url', translator()->trans('mkt_partners-partners.fields.url'));
-        $this->addSelect('id_category', translator()->trans('mkt_partners-partners.fields.id_category'), false, $this->categoryOptions());
+        $this->addInput('name', $this->getModelLabel('name'), true);
+        $this->addInput('label', $this->getModelLabel('label'));
+        $this->addInput('url', $this->getModelLabel('url'));
+        $this->addSelect('id_category', $this->getModelLabel('id_category'), false, $this->categoryOptions());
 
-        $this->addButton('save', translator()->trans('submit'));
+        $this->addButton('save', $this->getModelMessage('submit'));
     }
 
     protected function categoryOptions(): array

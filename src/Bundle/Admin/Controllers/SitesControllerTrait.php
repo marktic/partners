@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Controllers\Admin;
+namespace Marktic\Partners\Bundle\Admin\Controllers;
 
-use Marktic\Partners\Bundle\Forms\Admin\Categories\DetailsForm;
+use Marktic\Partners\Bundle\Admin\Forms\Sites\DetailsForm;
 
-trait CategoriesControllerTrait
+trait SitesControllerTrait
 {
     use AbstractControllerTrait;
 

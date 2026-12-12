@@ -8,8 +8,9 @@ return [
     'mkt_partners-sites.messages.edit' => 'Partner site updated successfully.',
     'mkt_partners-sites.messages.delete' => 'Partner site deleted successfully.',
     'mkt_partners-sites.messages.dnx' => 'No partner sites found.',
-    'mkt_partners-sites.fields.id' => 'ID',
-    'mkt_partners-sites.fields.name' => 'Name',
-    'mkt_partners-sites.fields.created_at' => 'Created At',
-    'mkt_partners-sites.fields.updated_at' => 'Updated At',
+    'mkt_partners-sites.messages.form.submit' => 'Save',
+    'mkt_partners-sites.labels.id' => 'ID',
+    'mkt_partners-sites.labels.name' => 'Name',
+    'mkt_partners-sites.labels.created_at' => 'Created At',
+    'mkt_partners-sites.labels.updated_at' => 'Updated At',
 ];

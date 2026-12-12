@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Marktic\Partners\Tests\Bundle;
 
-use Marktic\Partners\Bundle\Controllers\Admin;
-use Marktic\Partners\Bundle\Controllers\Base;
-use Marktic\Partners\Bundle\Controllers\Frontend;
-use Marktic\Partners\Bundle\Forms\Admin\Partners\DetailsForm;
+use Marktic\Partners\Bundle\Admin\Controllers as Admin;
+use Marktic\Partners\Bundle\Base\Controllers as Base;
+use Marktic\Partners\Bundle\Frontend\Controllers as Frontend;
+use Marktic\Partners\Bundle\Admin\Forms\Partners\DetailsForm;
 use Marktic\Partners\Partners\Models\Partner;
 use Nip\Controllers\Controller;
 use Nip\View\View;

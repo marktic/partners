@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Controllers\Admin\Async;
+namespace Marktic\Partners\Bundle\Admin\Controllers\Async;
 
 use ByTIC\MediaLibraryModule\Application\Modules\AbstractModule\Controllers\Traits\HasMediaAsyncTrait;
 

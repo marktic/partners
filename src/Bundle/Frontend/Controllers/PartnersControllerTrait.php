@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Controllers\Frontend;
+namespace Marktic\Partners\Bundle\Frontend\Controllers;
 
 use Nip\Controllers\Response\ResponsePayload;
 

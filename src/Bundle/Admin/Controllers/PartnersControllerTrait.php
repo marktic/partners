@@ -2,23 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Controllers\Admin;
+namespace Marktic\Partners\Bundle\Admin\Controllers;
 
-use Marktic\Partners\Bundle\Forms\Admin\SiteItems\DetailsForm;
+use Marktic\Partners\Bundle\Admin\Forms\Partners\DetailsForm;
+use Nip\Controllers\Response\ResponsePayload;
 
-trait SiteItemsControllerTrait
+/**
+ * @method ResponsePayload payload()
+ */
+trait PartnersControllerTrait
 {
     use AbstractControllerTrait;
 
     protected function indexPrepareItems($items)
     {
         parent::indexPrepareItems($items);
-
-        $items->loadRelation('partner');
-        $items->loadRelation('site');
         $items->loadRelation('category');
-
-        return $items;
     }
 
     protected function getModelFormClass($model, $action = null): string

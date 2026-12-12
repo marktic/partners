@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Marktic\Partners\Bundle\Library\View;
+namespace Marktic\Partners\Bundle\Base\Library\View;
 
 class ViewUtility
 {
@@ -14,7 +14,7 @@ class ViewUtility
                 continue;
             }
 
-            $path = realpath(__DIR__ . '/../../Resources/views/' . $moduleName);
+            $path = realpath(__DIR__ . '/../../../Resources/views/' . $moduleName);
             if ($path === false) {
                 continue;
             }
