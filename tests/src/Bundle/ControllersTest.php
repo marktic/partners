@@ -11,6 +11,7 @@ use Marktic\Partners\Bundle\Admin\Forms\Partners\DetailsForm;
 use Marktic\Partners\Bundle\Base\Library\View\ViewUtility;
 use Marktic\Partners\Partners\Models\Partner;
 use Nip\Controllers\Controller;
+use Nip\Http\Request;
 use Nip\View\View;
 use PHPUnit\Framework\TestCase;
 
@@ -53,6 +54,23 @@ class ControllersTest extends TestCase
 
         self::assertInstanceOf(DetailsForm::class, $form);
         self::assertSame($partner, $form->getModel());
+    }
+
+    public function test_category_and_site_item_add_actions_keep_the_site_context(): void
+    {
+        $categoryController = new class extends AdminControllerParent {
+            use Admin\CategoriesControllerTrait;
+        };
+        $categoryController->setRequestForTest(new Request(['id_site' => 42]));
+
+        self::assertSame(42, $categoryController->addNewModel()->id_site);
+
+        $siteItemController = new class extends AdminControllerParent {
+            use Admin\SiteItemsControllerTrait;
+        };
+        $siteItemController->setRequestForTest(new Request(['id_site' => 42]));
+
+        self::assertSame(42, $siteItemController->addNewModel()->id_site);
     }
 
     public function test_controller_traits_register_module_and_base_views_without_losing_parent_paths(): void
@@ -114,5 +132,25 @@ class ParentViewController extends Controller
     public function registerViewPaths(View $view): void
     {
         $view->addPath(TEST_FIXTURE_PATH . '/config');
+    }
+}
+
+class AdminControllerParent extends ParentViewController
+{
+    private ?Request $requestForTest = null;
+
+    public function getRequest($autoInit = false)
+    {
+        return $this->requestForTest;
+    }
+
+    public function setRequestForTest(Request $request): void
+    {
+        $this->requestForTest = $request;
+    }
+
+    public function addNewModel()
+    {
+        return new Partner();
     }
 }

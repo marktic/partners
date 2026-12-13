@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'mkt_partners-sites.labels.title' => 'Site-uri partenere',
+    'mkt_partners-sites.labels.title' => 'Site-uri parteneri',
     'mkt_partners-sites.labels.title.singular' => 'Site partener',
     'mkt_partners-sites.labels.add' => 'Adaugă un site',
     'mkt_partners-sites.messages.add' => 'Site-ul partener a fost adăugat cu succes.',

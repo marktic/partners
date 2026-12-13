@@ -19,7 +19,7 @@ final class AddSitesAndSiteItems extends AbstractMigration
             ->create();
 
         $categories = $this->table('mkt_partners_categories');
-        $categories->addColumn('id_site', 'biginteger', ['signed' => false, 'null' => true, 'default' => null])
+        $categories->addColumn('id_site', 'biginteger', ['signed' => false, 'null' => true, 'default' => null, 'after' => 'id'])
             ->addIndex(['id_site'])
             ->addForeignKey('id_site', 'mkt_partners_sites', 'id', ['delete' => 'SET_NULL', 'update' => 'NO_ACTION'])
             ->update();

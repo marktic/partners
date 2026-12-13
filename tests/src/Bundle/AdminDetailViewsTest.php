@@ -82,6 +82,7 @@ class AdminDetailViewsTest extends TestCase
                     self::assertStringContainsString($content, $html);
                 }
             }
+
         } finally {
             if ($hadTranslator) {
                 $container->set('translator', $previousTranslator);
