@@ -15,6 +15,11 @@ trait ModelRepositoryTrait
         return PackageConfig::tableName(static::TABLE, static::TABLE);
     }
 
+    public function generateMorphName()
+    {
+        return $this->getController();
+    }
+
     public function getModelNamespace(): string
     {
         return (new \ReflectionClass(self::class))->getNamespaceName();

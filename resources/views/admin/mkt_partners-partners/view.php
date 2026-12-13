@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-echo $this->load('/abstract/view');
 ?>
 
 <?php if (isset($item) || isset($this->item)): ?>
