@@ -11,9 +11,8 @@ trait HasTenantRepository
 {
     use HasFiltersRecordsTrait;
 
-    protected function initRelationsPartners(): void
+    protected function initRelationsTenant(): void
     {
-        parent::initRelationsPartners();
         $this->morphTo('Tenant', ['morphPrefix' => 'tenant', 'morphTypeField' => 'tenant']);
     }
 

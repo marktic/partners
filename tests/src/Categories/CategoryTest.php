@@ -12,6 +12,14 @@ use Marktic\Partners\Tests\TestCase;
  */
 class CategoryTest extends TestCase
 {
+    public function test_get_name_returns_the_name(): void
+    {
+        $record = new Category();
+        $record->name = 'Example';
+
+        self::assertSame('Example', $record->getName());
+    }
+
     public function test_category_can_be_instantiated(): void
     {
         $category = new Category();

@@ -9,6 +9,14 @@ use Marktic\Partners\Tests\TestCase;
 
 class SiteTest extends TestCase
 {
+    public function test_get_name_returns_the_name(): void
+    {
+        $record = new Site();
+        $record->name = 'Example';
+
+        self::assertSame('Example', $record->getName());
+    }
+
     public function test_site_can_be_instantiated(): void
     {
         $site = new Site();

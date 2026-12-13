@@ -44,6 +44,35 @@ Partners do not belong directly to categories. Assign a partner to a category
 for a site using `mkt_partners_site_items`; the category can be associated with
 that site through `id_site`.
 
+### Using application models
+
+Each model has a record trait and a repository trait in its `Models` namespace.
+Use the pair on your own ORM classes to keep your application's base classes.
+For example, place these classes in separate files under `App\Models`.
+
+```php
+namespace App\Models;
+
+use ByTIC\MediaLibrary\HasMedia\Interfaces\HasMedia;
+use Marktic\Partners\Partners\Models\PartnerTrait;
+use Marktic\Partners\Partners\Models\PartnersTrait;
+
+class Partner extends \Nip\Records\Record implements HasMedia
+{
+    use PartnerTrait;
+}
+
+class Partners extends \Nip\Records\RecordManager
+{
+    use PartnersTrait;
+}
+```
+
+Set `PartnersModels::PARTNERS` in the package's `models` configuration to
+`App\Models\Partners::class`. Keep the record and repository in the same
+namespace. The other pairs are `CategoryTrait` and `CategoriesTrait`,
+`SiteTrait` and `SitesTrait`, and `SiteItemTrait` and `SiteItemsTrait`.
+
 ### Tenants
 
 Partners and sites use the same polymorphic `tenant` and `tenant_id` fields as

@@ -14,17 +14,6 @@ trait BaseRepositoryTrait
     use TimestampableManagerTrait;
     use HasDatabaseConnectionTrait;
 
-    protected function initRelations(): void
-    {
-        parent::initRelations();
-
-        $this->initRelationsPartners();
-    }
-
-    protected function initRelationsPartners(): void
-    {
-    }
-
     protected function generateController(): string
     {
         if (\defined('static::CONTROLLER')) {

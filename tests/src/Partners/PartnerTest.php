@@ -16,6 +16,14 @@ use Nip\Records\AbstractModels\Record;
  */
 class PartnerTest extends TestCase
 {
+    public function test_get_name_returns_the_name(): void
+    {
+        $record = new Partner();
+        $record->name = 'Example';
+
+        self::assertSame('Example', $record->getName());
+    }
+
     public function test_partner_can_be_instantiated(): void
     {
         $partner = new Partner();
