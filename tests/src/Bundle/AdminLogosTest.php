@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 
 class AdminLogosTest extends TestCase
 {
-    public function test_logo_panel_uses_the_module_upload_dialog_and_partner_endpoint(): void
+    public function test_partner_detail_view_uses_the_media_module_for_logo_uploads(): void
     {
         $container = Container::getInstance();
         $previousServices = [];
@@ -51,11 +51,12 @@ class AdminLogosTest extends TestCase
             $partner = $this->createMock(Partner::class);
             $partner->method('getMediaRepository')->willReturn($repository);
             $partner->method('getMedia')->willReturn($logos);
-            $partner->expects(self::once())
+            $partner->expects(self::exactly(2))
                 ->method('compileURL')
                 ->with('AsyncUploadGallery')
                 ->willReturn('/admin/async-mkt_partners-partners/upload-gallery?id=42');
             $view = new View();
+            $view->addPath(TEST_FIXTURE_PATH . '/admin-partner-view');
             ViewUtility::registerViewPaths($view, 'admin');
 
             $html = $view->render(
@@ -71,6 +72,14 @@ class AdminLogosTest extends TestCase
             self::assertStringContainsString('Upload logos', $html);
             self::assertStringContainsString('No logos have been added.', $html);
             self::assertStringContainsString('Crop &amp; upload all', $html);
+
+            $pageHtml = $view->render('/mkt_partners-partners/view', ['item' => $partner]);
+
+            self::assertStringContainsString('name="media_type" value="logos"', $pageHtml);
+            self::assertStringContainsString(
+                'action="/admin/async-mkt_partners-partners/upload-gallery?id=42"',
+                $pageHtml
+            );
         } finally {
             foreach ($previousServices as $name => $service) {
                 if ($service === null) {

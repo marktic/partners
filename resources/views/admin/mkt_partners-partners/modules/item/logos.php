@@ -7,8 +7,6 @@ use Marktic\Partners\Partners\Models\Partner;
 
 /** @var Partner $item */
 MediaModule::initAssets();
+$this->uploadURL = $item->compileURL('AsyncUploadGallery');
 ?>
-<?= MediaModule::loadView('/admin/panels/logos-gallery', [
-    'item' => $item,
-    'uploadUrl' => $item->compileURL('AsyncUploadGallery'),
-]); ?>
+<?= MediaModule::getAdminPanelForModel($item, $this, 'logos'); ?>

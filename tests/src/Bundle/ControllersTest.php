@@ -31,6 +31,11 @@ class ControllersTest extends TestCase
             }
         }
 
+        foreach (['partners', 'sites', 'categories'] as $model) {
+            $html = $view->render('/mkt_partners-' . $model . '/view');
+            self::assertStringContainsString('application view override', $html);
+        }
+
         foreach (['partners', 'sites'] as $model) {
             $html = $view->render('/mkt_partners-' . $model . '/tenant');
             self::assertStringContainsString('application index override', $html);
