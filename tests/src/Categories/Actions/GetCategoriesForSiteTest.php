@@ -23,7 +23,7 @@ class GetCategoriesForSiteTest extends TestCase
         $action->setSubject($site);
 
         self::assertSame(
-            ['where' => [['id_site = ?', 42]], 'order' => ['name']],
+            ['where' => [['id_site = ?', 42]], 'order' => ['pos', 'name']],
             $action->params()
         );
     }

@@ -34,7 +34,7 @@ class GetSiteItemsForCategory extends Action
 
         return [
             'where' => $where,
-            'order' => ['id'],
+            'order' => ['pos', 'id'],
         ];
     }
 

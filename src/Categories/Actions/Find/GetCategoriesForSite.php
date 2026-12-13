@@ -27,7 +27,7 @@ class GetCategoriesForSite extends Action
     {
         return [
             'where' => [['id_site = ?', $this->getSite()->id]],
-            'order' => ['name'],
+            'order' => ['pos', 'name'],
         ];
     }
 

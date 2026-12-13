@@ -9,6 +9,7 @@ use Marktic\Partners\AbstractBase\Models\Traits\BaseRecordTrait;
 /**
  * @property int    $id
  * @property string $name
+ * @property int    $pos
  * @property int|null $id_site
  */
 trait CategoryTrait

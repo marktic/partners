@@ -33,6 +33,14 @@ trait CategoriesControllerTrait
         return $record;
     }
 
+    protected function newIndexQuery()
+    {
+        $query = parent::newIndexQuery();
+        $query->order('pos', 'name');
+
+        return $query;
+    }
+
     protected function getModelFormClass($model, $action = null): string
     {
         return DetailsForm::class;

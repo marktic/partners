@@ -45,6 +45,14 @@ trait SiteItemsControllerTrait
         return $items;
     }
 
+    protected function newIndexQuery()
+    {
+        $query = parent::newIndexQuery();
+        $query->order('pos', 'id');
+
+        return $query;
+    }
+
     protected function getModelFormClass($model, $action = null): string
     {
         return DetailsForm::class;

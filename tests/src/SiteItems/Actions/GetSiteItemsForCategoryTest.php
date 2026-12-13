@@ -26,7 +26,7 @@ class GetSiteItemsForCategoryTest extends TestCase
         self::assertSame(
             [
                 'where' => [['id_category = ?', 42], ['id_site = ?', 7]],
-                'order' => ['id'],
+                'order' => ['pos', 'id'],
             ],
             $action->params()
         );
@@ -47,7 +47,7 @@ class GetSiteItemsForCategoryTest extends TestCase
         self::assertSame(
             [
                 'where' => [['id_category = ?', 42]],
-                'order' => ['id'],
+                'order' => ['pos', 'id'],
             ],
             $action->params()
         );

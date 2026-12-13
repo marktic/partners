@@ -10,6 +10,7 @@ namespace Marktic\Partners\SiteItems\Models;
  * @property int    $id_site
  * @property int    $id_category
  * @property string $label
+ * @property int    $pos
  */
 trait SiteItemTrait
 {

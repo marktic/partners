@@ -18,10 +18,15 @@ class DetailsForm extends FormModel
 
         $this->setAttrib('id', 'mkt-partners-site-item-form');
 
-        $this->addSelect('id_partner', $this->getModelLabel('id_partner'), true, $this->partnerOptions());
-        $this->addSelect('id_site', $this->getModelLabel('id_site'), true, $this->siteOptions());
-        $this->addSelect('id_category', $this->getModelLabel('id_category'), true, $this->categoryOptions());
+        $this->addSelect('id_partner', $this->getModelLabel('id_partner'), true);
+        $this->getElement('id_partner')->addOptions($this->partnerOptions());
+        $this->addSelect('id_site', $this->getModelLabel('id_site'), true);
+        $this->getElement('id_site')->addOptions($this->siteOptions());
+        $this->addSelect('id_category', $this->getModelLabel('id_category'), true);
+        $this->getElement('id_category')->addOptions($this->categoryOptions());
         $this->addInput('label', $this->getModelLabel('label'), true);
+        $this->addNumber('pos', $this->getModelLabel('pos'), true);
+        $this->getElement('pos')->setValue(0);
 
         $this->addButton('save', $this->getModelMessage('submit'));
     }
@@ -54,7 +59,7 @@ class DetailsForm extends FormModel
 
     protected function categoryOptions(): array
     {
-        $categories = PartnersModels::categories()->newQuery()->orderBy('name')->all();
+        $categories = PartnersModels::categories()->newQuery()->orderBy('pos')->orderBy('name')->all();
         $options = [];
 
         /** @var Category $category */

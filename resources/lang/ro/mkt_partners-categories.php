@@ -11,6 +11,7 @@ return [
     'mkt_partners-categories.messages.form.submit' => 'Salvează',
     'mkt_partners-categories.labels.id' => 'ID',
     'mkt_partners-categories.labels.name' => 'Nume',
+    'mkt_partners-categories.labels.pos' => 'Poziție',
     'mkt_partners-categories.labels.id_site' => 'Site',
     'mkt_partners-categories.labels.created_at' => 'Data creării',
     'mkt_partners-categories.labels.updated_at' => 'Data actualizării',

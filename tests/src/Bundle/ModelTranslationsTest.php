@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Marktic\Partners\Tests\Bundle;
 
+use Marktic\Partners\Bundle\Admin\Forms\Categories\DetailsForm as CategoryDetailsForm;
 use Marktic\Partners\Bundle\Admin\Forms\Partners\DetailsForm;
+use Marktic\Partners\Bundle\Admin\Forms\SiteItems\DetailsForm as SiteItemDetailsForm;
 use Marktic\Partners\Bundle\Base\Forms\FormModel;
+use Marktic\Partners\Categories\Models\Category;
 use Marktic\Partners\Categories\Models\Categories;
 use Marktic\Partners\Partners\Models\Partner;
 use Marktic\Partners\Partners\Models\Partners;
 use Marktic\Partners\PartnersServiceProvider;
+use Marktic\Partners\SiteItems\Models\SiteItem;
 use Marktic\Partners\SiteItems\Models\SiteItems;
 use Marktic\Partners\Sites\Models\Sites;
 use Nip\Container\Container;
@@ -74,6 +78,69 @@ class ModelTranslationsTest extends TestCase
         self::assertInstanceOf(FormModel::class, $form);
         self::assertSame('Name', $form->getElement('name')->getLabel());
         self::assertSame('Save', $form->getButton('save')->getLabel());
+    }
+
+    public function test_category_form_registers_site_options_before_selecting_the_model_site(): void
+    {
+        $translator = $this->bootTranslator('en');
+
+        $repository = new Categories();
+        $repository->setTranslator($translator);
+        $category = new Category();
+        $category->setManager($repository);
+        $category->id_site = 1;
+
+        $form = new class extends CategoryDetailsForm {
+            protected function siteOptions(): array
+            {
+                return ['1' => 'Site One'];
+            }
+        };
+        $form->setModel($category);
+        $form->initializeIfNotInitialized();
+
+        self::assertSame(1, $form->getElement('id_site')->getValue());
+        self::assertSame('Site One', $form->getElement('id_site')->getOptions()[1]['label']);
+        self::assertSame('number', $form->getElement('pos')->getType());
+        self::assertSame(0, $form->getElement('pos')->getValue());
+    }
+
+    public function test_site_item_form_registers_select_options_and_exposes_position(): void
+    {
+        $translator = $this->bootTranslator('en');
+
+        $repository = new SiteItems();
+        $repository->setTranslator($translator);
+        $siteItem = new SiteItem();
+        $siteItem->setManager($repository);
+        $siteItem->id_partner = 2;
+        $siteItem->id_site = 3;
+        $siteItem->id_category = 4;
+
+        $form = new class extends SiteItemDetailsForm {
+            protected function partnerOptions(): array
+            {
+                return ['2' => 'Partner Two'];
+            }
+
+            protected function siteOptions(): array
+            {
+                return ['3' => 'Site Three'];
+            }
+
+            protected function categoryOptions(): array
+            {
+                return ['4' => 'Category Four'];
+            }
+        };
+        $form->setModel($siteItem);
+        $form->initializeIfNotInitialized();
+
+        self::assertSame(2, $form->getElement('id_partner')->getValue());
+        self::assertSame(3, $form->getElement('id_site')->getValue());
+        self::assertSame(4, $form->getElement('id_category')->getValue());
+        self::assertSame('number', $form->getElement('pos')->getType());
+        self::assertSame(0, $form->getElement('pos')->getValue());
     }
 
     private function bootTranslator(string $locale): Translator

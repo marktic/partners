@@ -11,6 +11,7 @@ return [
     'mkt_partners-categories.messages.form.submit' => 'Save',
     'mkt_partners-categories.labels.id' => 'ID',
     'mkt_partners-categories.labels.name' => 'Name',
+    'mkt_partners-categories.labels.pos' => 'Position',
     'mkt_partners-categories.labels.id_site' => 'Site',
     'mkt_partners-categories.labels.created_at' => 'Created At',
     'mkt_partners-categories.labels.updated_at' => 'Updated At',

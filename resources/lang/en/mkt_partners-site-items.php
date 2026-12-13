@@ -14,6 +14,7 @@ return [
     'mkt_partners-site-items.labels.id_site' => 'Site',
     'mkt_partners-site-items.labels.id_category' => 'Category',
     'mkt_partners-site-items.labels.label' => 'Label',
+    'mkt_partners-site-items.labels.pos' => 'Position',
     'mkt_partners-site-items.labels.created_at' => 'Created At',
     'mkt_partners-site-items.labels.updated_at' => 'Updated At',
 ];
