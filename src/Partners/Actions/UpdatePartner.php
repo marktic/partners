@@ -18,7 +18,6 @@ class UpdatePartner
         ?string $name = null,
         ?string $label = null,
         ?string $url = null,
-        ?int $idCategory = null,
         ?array $metadata = null,
     ): Partner {
         if ($name !== null) {
@@ -31,10 +30,6 @@ class UpdatePartner
 
         if ($url !== null) {
             $partner->url = $url;
-        }
-
-        if ($idCategory !== null) {
-            $partner->id_category = $idCategory;
         }
 
         if ($metadata !== null) {

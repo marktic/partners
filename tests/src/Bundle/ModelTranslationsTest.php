@@ -64,18 +64,12 @@ class ModelTranslationsTest extends TestCase
         $partner = new Partner();
         $partner->setManager($repository);
 
-        $form = new class extends DetailsForm {
-            protected function categoryOptions(): array
-            {
-                return [];
-            }
-        };
+        $form = new DetailsForm();
         $form->setModel($partner);
         $form->initializeIfNotInitialized();
 
         self::assertInstanceOf(FormModel::class, $form);
         self::assertSame('Name', $form->getElement('name')->getLabel());
-        self::assertSame('Category', $form->getElement('id_category')->getLabel());
         self::assertSame('Save', $form->getButton('save')->getLabel());
     }
 }

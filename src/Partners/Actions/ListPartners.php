@@ -7,6 +7,7 @@ namespace Marktic\Partners\Partners\Actions;
 use Marktic\Partners\Partners\Models\Partners;
 use Marktic\Partners\Utility\PartnersModels;
 use Nip\Records\Collections\Collection;
+use Nip\Records\Record;
 
 /**
  * Class ListPartners
@@ -16,17 +17,18 @@ use Nip\Records\Collections\Collection;
 class ListPartners
 {
     /**
-     * @param int|null $categoryId Filter by partner category
+     * @param Record|null $tenant Filter by tenant
      * @return Collection
      */
-    public function handle(?int $categoryId = null): Collection
+    public function handle(?Record $tenant = null): Collection
     {
         /** @var Partners $partners */
         $partners = PartnersModels::partners();
         $query = $partners->newQuery();
 
-        if ($categoryId !== null) {
-            $query->where('id_category = ?', $categoryId);
+        if ($tenant !== null) {
+            $query->where('tenant = ?', $tenant->getManager()->getMorphName());
+            $query->where('tenant_id = ?', $tenant->id);
         }
 
         return $query->get();

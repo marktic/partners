@@ -6,6 +6,7 @@ namespace Marktic\Partners\Partners\Actions;
 
 use Marktic\Partners\Partners\Models\Partner;
 use Marktic\Partners\Utility\PartnersModels;
+use Nip\Records\Record;
 
 /**
  * Class CreatePartner
@@ -18,8 +19,8 @@ class CreatePartner
         string $name,
         ?string $label = null,
         ?string $url = null,
-        ?int $idCategory = null,
         array $metadata = [],
+        ?Record $tenant = null,
     ): Partner {
         $partners = PartnersModels::partners();
 
@@ -36,8 +37,8 @@ class CreatePartner
             $partner->url = $url;
         }
 
-        if ($idCategory !== null) {
-            $partner->id_category = $idCategory;
+        if ($tenant !== null) {
+            $partner->populateFromTenant($tenant);
         }
 
         foreach ($metadata as $key => $value) {
