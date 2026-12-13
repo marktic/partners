@@ -2,4 +2,4 @@
 
 declare(strict_types=1);
 ?>
-<?= $this->load('AdminBase::/abstract/index', ['add' => true]); ?>
+<?= $this->load('/abstract/index', ['add' => true]); ?>

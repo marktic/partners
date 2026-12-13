@@ -133,6 +133,8 @@ class PartnersController extends YourAdminController
 Admin traits are available for partners, categories, sites, and site items. They
 select the forms in `Bundle\Admin\Forms` and register the admin and shared base
 view paths automatically, preserving the parent controller's view paths.
+Admin templates load `/abstract/index` and `/abstract/edit` without a namespace,
+allowing application view paths to override them.
 
 For frontend partner listings, use
 `Bundle\Frontend\Controllers\PartnersControllerTrait`; it provides the index

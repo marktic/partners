@@ -8,6 +8,7 @@ use Marktic\Partners\Bundle\Admin\Controllers as Admin;
 use Marktic\Partners\Bundle\Base\Controllers as Base;
 use Marktic\Partners\Bundle\Frontend\Controllers as Frontend;
 use Marktic\Partners\Bundle\Admin\Forms\Partners\DetailsForm;
+use Marktic\Partners\Bundle\Base\Library\View\ViewUtility;
 use Marktic\Partners\Partners\Models\Partner;
 use Nip\Controllers\Controller;
 use Nip\View\View;
@@ -15,6 +16,27 @@ use PHPUnit\Framework\TestCase;
 
 class ControllersTest extends TestCase
 {
+    public function test_admin_templates_render_application_abstract_overrides(): void
+    {
+        $view = new View();
+        $view->addPath(TEST_FIXTURE_PATH . '/admin-overrides');
+        $view->addPath(TEST_FIXTURE_PATH . '/admin-overrides', 'MarkticPartners');
+        ViewUtility::registerViewPaths($view, 'admin');
+
+        foreach (['partners', 'categories', 'sites', 'site-items'] as $model) {
+            foreach (['index', 'add', 'edit'] as $action) {
+                $html = $view->render('/mkt_partners-' . $model . '/' . $action, ['item' => new Partner()]);
+                $override = $action === 'index' ? 'application index override' : 'application edit override';
+                self::assertStringContainsString($override, $html);
+            }
+        }
+
+        foreach (['partners', 'sites'] as $model) {
+            $html = $view->render('/mkt_partners-' . $model . '/tenant');
+            self::assertStringContainsString('application index override', $html);
+        }
+    }
+
     public function test_admin_controller_creates_the_bundle_form_and_binds_the_model(): void
     {
         $controller = new class extends ParentViewController {
