@@ -7,6 +7,7 @@ namespace Marktic\Partners\Partners\Models;
 use ByTIC\MediaLibrary\HasMedia\HasMediaTrait;
 use ByTIC\MediaLibrary\HasMedia\Interfaces\HasMedia;
 use Marktic\Partners\AbstractBase\Models\HasMetadata\RecordHasMetadataTrait;
+use Marktic\Partners\AbstractBase\Models\HasTenant\HasTenantRecord;
 use Marktic\Partners\AbstractBase\Models\PartnersRecord;
 
 /**
@@ -19,12 +20,14 @@ use Marktic\Partners\AbstractBase\Models\PartnersRecord;
  * @property string $name
  * @property string|null $label
  * @property string|null $url
- * @property int    $id_category
+ * @property int|null $tenant_id
+ * @property string|null $tenant
  * @property array  $metadata
  */
 class Partner extends PartnersRecord implements HasMedia
 {
     use HasMediaTrait;
+    use HasTenantRecord;
     use RecordHasMetadataTrait;
 
     public function getLogoUrl(): ?string

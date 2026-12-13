@@ -15,7 +15,6 @@ return [
     'mkt_partners-partners.labels.label' => 'Label',
     'mkt_partners-partners.labels.url' => 'URL',
     'mkt_partners-partners.labels.metadata' => 'Metadata',
-    'mkt_partners-partners.labels.id_category' => 'Category',
     'mkt_partners-partners.labels.created_at' => 'Created At',
     'mkt_partners-partners.labels.updated_at' => 'Updated At',
     'mkt_partners-partners.logos.title' => 'Logos',

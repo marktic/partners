@@ -14,12 +14,12 @@ composer require marktic/partners
 ## Features
 
 - **Partner** management: Create, update, delete, and list partners
-- **Category** management: Organize partners into categories
+- **Category** management: Organize site items into categories
 - **Site** management: Group partner categories and items per site
 - **Site item** linking: Attach a partner to a site + category with a site-specific label
 - Partner labels and URLs for linkable logo display
 - Metadata support on partners (flexible JSON/array field)
-- Filter partners by category
+- Associate partners and sites with a polymorphic tenant
 - Database migrations via Phinx
 - Laravel-friendly via service provider
 
@@ -34,61 +34,37 @@ composer require marktic/partners
 ],
 ```
 
-### Creating a Partner Category
+### Managing partners and categories
 
-```php
-use Marktic\Partners\Categories\Actions\CreateCategory;
+Use the admin controller traits and forms described below to create, edit,
+list, and delete partners and categories. Partner UUIDs are generated when a
+new record is saved.
 
-$action = new CreateCategory();
-$category = $action->handle('Gold');
-```
+Partners do not belong directly to categories. Assign a partner to a category
+for a site using `mkt_partners_site_items`; the category can be associated with
+that site through `id_site`.
 
-### Creating a Partner
+### Tenants
 
-```php
-use Marktic\Partners\Partners\Actions\CreatePartner;
+Partners and sites use the same polymorphic `tenant` and `tenant_id` fields as
+`marktic/faq`. Call `$partner->populateFromTenant($tenant)` or
+`$site->populateFromTenant($tenant)` before saving. Tenant-scoped find actions
+are available as `GetPartnersByTenant::for($tenant)->fetch()` and
+`GetSitesByTenant::for($tenant)->fetch()` in their respective `Actions\Find`
+namespaces. Their repositories also provide a `tenant` filter that accepts a
+tenant record. Admin partner and site controllers support the `tenant` listing
+action and populate new records when a tenant is provided in the request.
 
-$action = new CreatePartner();
-$partner = $action->handle(
-    name: 'Acme Corp',
-    label: 'Acme',
-    url: 'https://acme.com',
-    idCategory: $category->id,
-    metadata: ['logo' => 'https://acme.com/logo.png'],
-);
-```
+Tenant fields are nullable for existing and global records. Queries are not
+automatically scoped: host applications must select the tenant filter or
+tenant-scoped actions and enforce authorization on their routes.
 
-### Listing Partners
+**Upgrade:** the tenant migration removes `mkt_partners_partners.id_category`
+and discards its existing assignments. Create any required site items before
+running it; rolling back restores the column but not its data.
 
-```php
-use Marktic\Partners\Partners\Actions\ListPartners;
-
-$action = new ListPartners();
-
-// All partners
-$all = $action->handle();
-
-// Partners by category
-$gold = $action->handle(categoryId: $category->id);
-```
-
-### Updating a Partner
-
-```php
-use Marktic\Partners\Partners\Actions\UpdatePartner;
-
-$action = new UpdatePartner();
-$partner = $action->handle($partner, name: 'Acme Corp Updated');
-```
-
-### Deleting a Partner
-
-```php
-use Marktic\Partners\Partners\Actions\DeletePartner;
-
-$action = new DeletePartner();
-$action->handle($partner);
-```
+The former partner and category CRUD action classes have been removed;
+integrations using them must switch to the admin controllers and forms.
 
 ### Bundle controllers and views
 
@@ -110,6 +86,8 @@ class PartnersController extends YourAdminController
 Admin traits are available for partners, categories, sites, and site items. They
 select the forms in `Bundle\Admin\Forms` and register the admin and shared base
 view paths automatically, preserving the parent controller's view paths.
+Admin templates load `/abstract/index` and `/abstract/edit` without a namespace,
+allowing application view paths to override them.
 
 For frontend partner listings, use
 `Bundle\Frontend\Controllers\PartnersControllerTrait`; it provides the index
@@ -166,9 +144,9 @@ when no media-library logo is present.
 
 | Table | Description |
 |-------|-------------|
-| `mkt_partners_partners` | Partners with uuid, name, metadata, and category FK |
+| `mkt_partners_partners` | Partners with uuid, name, metadata, and optional tenant |
 | `mkt_partners_categories` | Partner categories (optionally linked to a site via `id_site`) |
-| `mkt_partners_sites` | Site groups for partner data |
+| `mkt_partners_sites` | Site groups for partner data with an optional tenant |
 | `mkt_partners_site_items` | Links partner + site + category with a site-specific label |
 
 ## License

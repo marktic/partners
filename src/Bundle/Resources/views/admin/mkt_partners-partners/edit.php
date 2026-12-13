@@ -3,7 +3,7 @@
 declare(strict_types=1);
 ?>
 <?= $this->load(
-    'AdminBase::/abstract/edit',
+    '/abstract/edit',
     ['add' => true]
 ); ?>
 

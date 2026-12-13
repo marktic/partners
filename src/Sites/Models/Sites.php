@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Marktic\Partners\Sites\Models;
 
 use Marktic\Partners\AbstractBase\Models\PartnersRepository;
+use Marktic\Partners\AbstractBase\Models\HasTenant\HasTenantRepository;
 use Marktic\Partners\Utility\PackageConfig;
 
 /**
@@ -14,6 +15,8 @@ use Marktic\Partners\Utility\PackageConfig;
  */
 class Sites extends PartnersRepository
 {
+    use HasTenantRepository;
+
     public const TABLE = 'mkt_partners_sites';
     public const CONTROLLER = 'mkt_partners-sites';
 
