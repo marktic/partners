@@ -8,6 +8,7 @@ use ByTIC\MediaLibrary\HasMedia\HasMediaRecordsTrait;
 use Marktic\Partners\AbstractBase\Models\HasTenant\HasTenantRepository;
 use Marktic\Partners\AbstractBase\Models\PartnersRepository;
 use Marktic\Partners\Utility\PackageConfig;
+use Nip\Records\Traits\HasUuid\HasUuidRecordManagerTrait;
 
 /**
  * Class Partners
@@ -17,6 +18,7 @@ use Marktic\Partners\Utility\PackageConfig;
 class Partners extends PartnersRepository
 {
     use HasMediaRecordsTrait;
+    use HasUuidRecordManagerTrait;
     use HasTenantRepository {
         HasTenantRepository::initRelationsPartners as initRelationsTenant;
     }

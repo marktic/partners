@@ -34,43 +34,11 @@ composer require marktic/partners
 ],
 ```
 
-### Creating a Partner Category
+### Managing partners and categories
 
-```php
-use Marktic\Partners\Categories\Actions\CreateCategory;
-
-$action = new CreateCategory();
-$category = $action->handle('Gold');
-```
-
-### Creating a Partner
-
-```php
-use Marktic\Partners\Partners\Actions\CreatePartner;
-
-$action = new CreatePartner();
-$partner = $action->handle(
-    name: 'Acme Corp',
-    label: 'Acme',
-    url: 'https://acme.com',
-    metadata: ['logo' => 'https://acme.com/logo.png'],
-    tenant: $tenant, // a Nip\Records\Record
-);
-```
-
-### Listing Partners
-
-```php
-use Marktic\Partners\Partners\Actions\ListPartners;
-
-$action = new ListPartners();
-
-// All partners
-$all = $action->handle();
-
-// Partners belonging to a tenant
-$tenantPartners = $action->handle(tenant: $tenant);
-```
+Use the admin controller traits and forms described below to create, edit,
+list, and delete partners and categories. Partner UUIDs are generated when a
+new record is saved.
 
 Partners do not belong directly to categories. Assign a partner to a category
 for a site using `mkt_partners_site_items`; the category can be associated with
@@ -95,23 +63,8 @@ tenant-scoped actions and enforce authorization on their routes.
 and discards its existing assignments. Create any required site items before
 running it; rolling back restores the column but not its data.
 
-### Updating a Partner
-
-```php
-use Marktic\Partners\Partners\Actions\UpdatePartner;
-
-$action = new UpdatePartner();
-$partner = $action->handle($partner, name: 'Acme Corp Updated');
-```
-
-### Deleting a Partner
-
-```php
-use Marktic\Partners\Partners\Actions\DeletePartner;
-
-$action = new DeletePartner();
-$action->handle($partner);
-```
+The former partner and category CRUD action classes have been removed;
+integrations using them must switch to the admin controllers and forms.
 
 ### Bundle controllers and views
 
