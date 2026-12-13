@@ -96,14 +96,15 @@ on your application's controller as usual.
 
 Custom controllers can instead use the `AbstractControllerTrait` in `Base`,
 `Admin`, or `Frontend` to register the corresponding view paths and form behavior.
-Views are available both normally and through the `MarkticPartners` namespace,
+Views in `resources/views` are available both normally and through the `MarkticPartners` namespace,
 for example `MarkticPartners::/mkt_partners-partners/index`. Frontend templates
 also include `logo-inline`, `logo-list`, and `logo-carousel`.
 
 Like `marktic/faq`, the service provider uses
 `ByTIC\PackageBase\ServiceProviders\HasTranslationsTrait`, inherited from
 `BaseBootableServiceProvider`, to register translations from `resources/lang`
-during boot. The host must register the translator and `translation.languages`
+during boot. The package includes English (`en`) and Romanian (`ro`).
+The host must register the translator and `translation.languages`
 services before booting the provider. Translation files use full, flat keys
 such as `mkt_partners-partners.labels.title` and
 `mkt_partners-partners.messages.dnx`. Each model has one controller-named file.

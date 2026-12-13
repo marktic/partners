@@ -14,7 +14,7 @@ class ViewUtility
                 continue;
             }
 
-            $path = realpath(__DIR__ . '/../../../Resources/views/' . $moduleName);
+            $path = realpath(dirname(__DIR__, 5) . '/resources/views/' . $moduleName);
             if ($path === false) {
                 continue;
             }

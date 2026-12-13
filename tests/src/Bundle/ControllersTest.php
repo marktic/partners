@@ -72,7 +72,7 @@ class ControllersTest extends TestCase
                 use Frontend\PartnersControllerTrait;
             }, 'frontend/mkt_partners-partners/index'],
         ];
-        $viewsPath = PROJECT_BASE_PATH . '/src/Bundle/Resources/views/';
+        $viewsPath = PROJECT_BASE_PATH . '/resources/views/';
 
         foreach ($controllers as [$controller, $template]) {
             $view = new View();

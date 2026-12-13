@@ -19,16 +19,26 @@ use PHPUnit\Framework\TestCase;
 
 class ModelTranslationsTest extends TestCase
 {
+    public function test_romanian_translations_cover_every_english_key(): void
+    {
+        $translator = $this->bootTranslator('ro');
+
+        $path = PROJECT_BASE_PATH . '/resources/lang/';
+        foreach (glob($path . 'en/*.php') as $file) {
+            $english = require $file;
+            $romanian = require $path . 'ro/' . basename($file);
+            self::assertEqualsCanonicalizing(array_keys($english), array_keys($romanian));
+            foreach ($romanian as $key => $value) {
+                self::assertNotSame('', trim($value), $key);
+                self::assertSame($value, $translator->trans($key), $key);
+            }
+        }
+        self::assertSame('Nu s-au găsit parteneri.', $translator->trans('mkt_partners-partners.messages.dnx'));
+    }
+
     public function test_repositories_translate_labels_messages_and_fields_using_their_controllers(): void
     {
-        $translator = new Translator('en');
-        $translator->addLoader('php', new PhpFileLoader());
-        $container = new Container();
-        $container->set('translator', $translator);
-        $container->set('translation.languages', ['en']);
-        $provider = new PartnersServiceProvider();
-        $provider->setContainer($container);
-        $provider->boot();
+        $translator = $this->bootTranslator('en');
 
         foreach ([
             [new Partners(), 'Partners', 'Partner added successfully.', 'Name'],
@@ -50,14 +60,7 @@ class ModelTranslationsTest extends TestCase
 
     public function test_forms_translate_labels_and_messages_through_their_model(): void
     {
-        $translator = new Translator('en');
-        $translator->addLoader('php', new PhpFileLoader());
-        $container = new Container();
-        $container->set('translator', $translator);
-        $container->set('translation.languages', ['en']);
-        $provider = new PartnersServiceProvider();
-        $provider->setContainer($container);
-        $provider->boot();
+        $translator = $this->bootTranslator('en');
 
         $repository = new Partners();
         $repository->setTranslator($translator);
@@ -71,5 +74,19 @@ class ModelTranslationsTest extends TestCase
         self::assertInstanceOf(FormModel::class, $form);
         self::assertSame('Name', $form->getElement('name')->getLabel());
         self::assertSame('Save', $form->getButton('save')->getLabel());
+    }
+
+    private function bootTranslator(string $locale): Translator
+    {
+        $translator = new Translator($locale);
+        $translator->addLoader('php', new PhpFileLoader());
+        $container = new Container();
+        $container->set('translator', $translator);
+        $container->set('translation.languages', [$locale]);
+        $provider = new PartnersServiceProvider();
+        $provider->setContainer($container);
+        $provider->boot();
+
+        return $translator;
     }
 }
