@@ -11,6 +11,40 @@ Partnership management package for Marktic SaaS applications.
 composer require marktic/partners
 ```
 
+## Rendering a partner site
+
+```php
+use Marktic\Partners\Bundle\Frontend\Views\SitePreviewFormat;
+use Marktic\Partners\Bundle\Frontend\Views\SiteRenderer;
+
+$html = SiteRenderer::render($site);
+$logos = SiteRenderer::render($site, SitePreviewFormat::Inline);
+```
+
+Pass a partner `Site` model. The renderer loads its ordered categories and
+placements, applies placement labels and returns an HTML fragment. Empty sites
+and layouts with no matching partners return an empty string. Pass an existing
+`Nip\View\View` as the third argument to use application template overrides.
+For email tags, use the fragment with your mailer's styling and URL handling.
+
+## CMS page block
+
+In applications using `marktic/cms`, add this entry to `blocks.discovery` in the
+`mkt_cms` configuration alongside the built-in CMS entry.
+
+```php
+'partners' => [
+    'namespace' => \Marktic\Partners\Cms\PageBlocks\Types\Partners\Partners::NAMESPACE,
+    'path' => \Marktic\Partners\Cms\PageBlocks\Types\Partners\Partners::TYPES_DIR,
+],
+```
+
+Choose **Partners** in the page builder and select a partner site belonging
+to the page's tenant. The block uses the same renderer as the site preview.
+Leave **All partners** selected for a flat tenant-wide listing.
+The default layout is a grid. List, inline and carousel layouts are also
+available. Inline and carousel show only partners with logos.
+
 ## Features
 
 - **Partner** management: Create, update, delete, and list partners
