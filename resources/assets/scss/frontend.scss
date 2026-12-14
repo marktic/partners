@@ -2,13 +2,23 @@
     img {
         width: 100%;
         max-width: 9rem;
-        height: 4.5rem;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        box-sizing: border-box;
+        padding: clamp(.5rem, 1vw, 1rem);
+        background: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: .5rem;
         object-fit: contain;
+    }
+
+    a:is(:hover, :focus-visible) img {
+        border-color: currentColor;
     }
 
     .partners-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
         gap: 1rem;
         text-align: center;
         align-items: center;
@@ -18,15 +28,17 @@
     .partner-logo-carousel {
         display: flex;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1rem;
 
         > * {
             flex: 0 0 9rem;
+            text-align: center;
         }
     }
 
     .partner-logo-inline {
         flex-wrap: wrap;
+        justify-content: center;
     }
 
     .partner-logo-list {
@@ -47,7 +59,6 @@
             scroll-snap-align: start;
             flex-basis: 40%;
             max-width: 40%;
-            text-align: center;
         }
     }
 }

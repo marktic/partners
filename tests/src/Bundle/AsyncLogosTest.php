@@ -12,6 +12,14 @@ use Symfony\Component\HttpFoundation\Request;
 
 class AsyncLogosTest extends TestCase
 {
+    public function test_partner_logo_upload_uses_a_three_by_two_crop(): void
+    {
+        $constraint = (new Partner())->getMediaRepository()->getCollection('logos')->getConstraint();
+
+        self::assertSame(300, $constraint->minWidth);
+        self::assertSame(200, $constraint->minHeight);
+    }
+
     public function test_async_actions_update_the_requested_partner_logo_collection(): void
     {
         $logos = $this->createMock(Collection::class);

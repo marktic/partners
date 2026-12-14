@@ -170,7 +170,7 @@ file also includes the shared `logos.*` aliases required by the media module.
 Partner logos use `bytic/media-library-module` and the MediaLibrary `logos`
 collection. The partner edit page includes the module's gallery, crop/upload
 dialog, delete and default-logo controls. Save a new partner before uploading
-its logos.
+its logos. Upload images at least 300 × 200 px and review the 3:2 crop before saving.
 
 Register the host application's assets, filesystem, and media services,
 including `ByTIC\MediaLibrary\MediaLibraryServiceProvider` and

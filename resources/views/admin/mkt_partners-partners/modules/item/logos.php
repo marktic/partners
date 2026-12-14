@@ -7,4 +7,6 @@ use Marktic\Partners\Partners\Models\Partner;
 
 /** @var Partner $item */
 ?>
-<?= MediaModule::getAdminPanelForModel($item, $this, 'logos'); ?>
+<div class="partner-logo-gallery">
+    <?= MediaModule::getAdminPanelForModel($item, $this, 'logos'); ?>
+</div>
