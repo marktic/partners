@@ -2,30 +2,31 @@
 
 declare(strict_types=1);
 
-use Marktic\Partners\Utility\PartnersModels;
-use Nip\Utility\EncodedHtmlString;
+use Nip\Utility\EncodedHtmlString as Html;
 
-$site = $item ?? $this->item;
-$categoryManager = PartnersModels::categories();
-$addUrl = $categoryManager->compileURL('Add', ['id_site' => $site->id]);
 ?>
 <section class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <h3 class="card-title mb-0"><?= EncodedHtmlString::encode($categoryManager->getLabel('title')); ?></h3>
-        <a class="btn btn-primary" href="<?= EncodedHtmlString::encode($addUrl); ?>"><?= EncodedHtmlString::encode($categoryManager->getLabel('add')); ?></a>
-    </div>
-    <div class="card-body">
-        <?php if (count($categories) === 0): ?>
-            <p class="text-muted mb-0"><?= EncodedHtmlString::encode($categoryManager->getMessage('dnx')); ?></p>
-        <?php else: ?>
-            <ul class="list-group">
-                <?php foreach ($categories as $category): ?>
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <a href="<?= EncodedHtmlString::encode($category->getViewURL()); ?>"><?= EncodedHtmlString::encode($category->name); ?></a>
-                        <a class="btn btn-sm btn-outline-secondary" href="<?= EncodedHtmlString::encode($category->getEditURL()); ?>"><?= EncodedHtmlString::encode(translator()->trans('edit')); ?></a>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
+        <h3 class="card-title mb-0"><?= Html::encode($title); ?></h3>
+        <?php if ($sortUrl): ?>
+            <a class="btn btn-primary" data-bs-toggle="modalForm" data-bs-target="#modalForm"
+               href="<?= Html::encode($addUrl); ?>">
+                <?= Html::encode($addCategory); ?>
+            </a>
         <?php endif; ?>
+    </div>
+    <div class="card-body d-grid gap-3" id="partner-categories" data-order-url="<?= Html::encode($sortUrl); ?>"
+         data-error="<?= Html::encode($sortError); ?>">
+        <?php if (!$groups): ?>
+            <p class="text-muted mb-0"><?= Html::encode($emptyCategories); ?></p>
+        <?php endif; ?>
+        <?php foreach ($groups as $category): ?>
+            <?= $this->load('/mkt_partners-categories/modules/item/site-items', [
+                'category' => $category,
+                'addItem' => $addItem,
+                'emptyItems' => $emptyItems,
+                'sortable' => (bool) $sortUrl,
+            ]); ?>
+        <?php endforeach; ?>
     </div>
 </section>

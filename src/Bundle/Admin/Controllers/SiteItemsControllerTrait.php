@@ -9,7 +9,15 @@ use Marktic\Partners\Utility\PartnersModels;
 
 trait SiteItemsControllerTrait
 {
-    use AbstractControllerTrait;
+    use AbstractControllerTrait {
+        indexPrepareItems as private prepareIndexLinks;
+    }
+
+    public function view()
+    {
+        parent::view();
+        $this->getView()->set('editUrl', $this->item->getEditURL());
+    }
 
     public function addNewModel()
     {
@@ -36,7 +44,7 @@ trait SiteItemsControllerTrait
 
     protected function indexPrepareItems($items)
     {
-        parent::indexPrepareItems($items);
+        $this->prepareIndexLinks($items);
 
         $items->loadRelation('partner');
         $items->loadRelation('site');

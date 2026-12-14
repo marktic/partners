@@ -51,17 +51,15 @@ class AdminLogosTest extends TestCase
             $partner = $this->createMock(Partner::class);
             $partner->method('getMediaRepository')->willReturn($repository);
             $partner->method('getMedia')->willReturn($logos);
-            $partner->expects(self::exactly(2))
-                ->method('compileURL')
-                ->with('AsyncUploadGallery')
-                ->willReturn('/admin/async-mkt_partners-partners/upload-gallery?id=42');
+            $partner->expects(self::never())->method('compileURL');
+            $data = ['item' => $partner, 'uploadURL' => '/admin/async-mkt_partners-partners/upload-gallery?id=42'];
             $view = new View();
             $view->addPath(TEST_FIXTURE_PATH . '/admin-partner-view');
             ViewUtility::registerViewPaths($view, 'admin');
 
             $html = $view->render(
                 'MarkticPartners::/mkt_partners-partners/modules/item/logos',
-                ['item' => $partner]
+                $data
             );
 
             self::assertStringContainsString('name="media_type" value="logos"', $html);
@@ -73,7 +71,7 @@ class AdminLogosTest extends TestCase
             self::assertStringContainsString('No logos have been added.', $html);
             self::assertStringContainsString('Crop &amp; upload all', $html);
 
-            $pageHtml = $view->render('/mkt_partners-partners/view', ['item' => $partner]);
+            $pageHtml = $view->render('/mkt_partners-partners/view', $data);
 
             self::assertStringContainsString('name="media_type" value="logos"', $pageHtml);
             self::assertStringContainsString(

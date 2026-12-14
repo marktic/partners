@@ -15,6 +15,18 @@ trait AbstractControllerTrait
 {
     use \Marktic\Partners\Bundle\Base\Controllers\AbstractControllerTrait;
 
+    protected function indexPrepareItems($items)
+    {
+        parent::indexPrepareItems($items);
+        $urls = [];
+        foreach ($items as $item) {
+            $urls[$item->id] = $item->getViewURL();
+        }
+        $this->getView()->set('itemViewUrls', $urls);
+
+        return $items;
+    }
+
     protected function registerViewPathsPartners(View $view): void
     {
         ViewUtility::registerViewPaths($view, 'admin');

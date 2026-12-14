@@ -1,0 +1,33 @@
+#partner-categories {
+    .category-handle,
+    .item-handle {
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .sortable-ghost {
+        opacity: .4;
+    }
+
+    .partner-items {
+        min-height: 7rem;
+
+        &:has([data-item]) .partner-empty {
+            display: none;
+        }
+
+        &:not(:has([data-item])) {
+            border: 1px dashed var(--bs-border-color, #ccc);
+        }
+    }
+
+    [data-item] {
+        width: 12rem;
+
+        img {
+            max-width: 100%;
+            height: 64px;
+            object-fit: contain;
+        }
+    }
+}

@@ -56,6 +56,18 @@ class ControllersTest extends TestCase
         self::assertSame($partner, $form->getModel());
     }
 
+    public function test_created_category_requests_a_modal_refresh(): void
+    {
+        $controller = new class extends AdminControllerParent {
+            use Admin\CategoriesControllerTrait;
+        };
+        $controller->setRequestForTest(new Request(['_format' => 'modal']));
+        $controller->addRedirect($controller->addNewModel());
+
+        self::assertSame('json', $controller->payload()->getFormat());
+        self::assertTrue($controller->payload()['refresh']);
+    }
+
     public function test_category_and_site_item_add_actions_keep_the_site_context(): void
     {
         $categoryController = new class extends AdminControllerParent {

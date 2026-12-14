@@ -96,11 +96,10 @@ class ModelTranslationsTest extends TestCase
 
         self::assertFalse($form->hasElement('id_site'));
         self::assertSame(1, $category->id_site);
-        self::assertSame('number', $form->getElement('pos')->getType());
-        self::assertSame(0, $form->getElement('pos')->getValue());
+        self::assertNull($form->getElement('pos'));
     }
 
-    public function test_site_item_form_registers_select_options_and_exposes_position(): void
+    public function test_site_item_form_registers_select_options_without_position(): void
     {
         $translator = $this->bootTranslator('en');
 
@@ -134,8 +133,7 @@ class ModelTranslationsTest extends TestCase
         self::assertSame(2, $form->getElement('id_partner')->getValue());
         self::assertSame(3, $form->getElement('id_site')->getValue());
         self::assertSame(4, $form->getElement('id_category')->getValue());
-        self::assertSame('number', $form->getElement('pos')->getType());
-        self::assertSame(0, $form->getElement('pos')->getValue());
+        self::assertNull($form->getElement('pos'));
     }
 
     private function bootTranslator(string $locale): Translator

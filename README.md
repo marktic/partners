@@ -34,6 +34,14 @@ composer require marktic/partners
 ],
 ```
 
+### Admin assets
+
+Install the JavaScript dependency declared in `package.json` and include
+`resources/assets/js/admin.js` and `resources/assets/scss/admin.scss` in the
+host application's admin build. Load both bundles on site and category detail
+pages. The category editor uses SortableJS and admin-base's Bootstrap 5
+`modalForm` plugin and `#modalForm` markup.
+
 ### Managing partners and categories
 
 Use the admin controller traits and forms described below to create, edit,

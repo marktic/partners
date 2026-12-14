@@ -13,7 +13,7 @@ $card = Card::make()
     ->withIcon(Icons::list_ul())
     ->addHeaderTool(
         ButtonAction::make()
-            ->setUrl($item->getEditURL())
+            ->setUrl($editUrl)
             ->addHtmlClass('btn-xs')
             ->setLabel(translator()->trans('edit'))
     )

@@ -8,10 +8,10 @@ declare(strict_types=1);
 <div class="d-grid gap-6">
     <div class="row">
         <div class="col-md-6">
-            <?= $this->load('/mkt_partners-partners/modules/panels/item-details', ['item' => $item ?? $this->item]); ?>
+            <?= $this->load('/mkt_partners-partners/modules/panels/item-details', ['item' => $item ?? $this->item, 'editUrl' => $editUrl ?? $this->editUrl]); ?>
         </div>
         <div class="col-md-6">
-            <?= $this->load('/mkt_partners-partners/modules/item/logos', ['item' => $item ?? $this->item]); ?>
+            <?= $this->load('/mkt_partners-partners/modules/item/logos', ['item' => $item ?? $this->item, 'uploadURL' => $uploadURL ?? $this->uploadURL]); ?>
         </div>
     </div>
 </div>

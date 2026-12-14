@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Nip\Utility\EncodedHtmlString;
 
-$logoUrl = $item->getLogoUrl();
+$logoUrl = $itemLogoUrls[$item->id];
 ?>
 <tr>
     <td class="cell-t2">
@@ -12,7 +12,7 @@ $logoUrl = $item->getLogoUrl();
             <img src="<?= EncodedHtmlString::encode($logoUrl); ?>" alt="" loading="lazy" style="max-width: 80px; max-height: 40px;">
         <?php endif; ?>
     </td>
-    <td><a href="<?= EncodedHtmlString::encode($item->getViewURL()); ?>"><?= EncodedHtmlString::encode($item->name); ?></a></td>
+    <td><a href="<?= EncodedHtmlString::encode($itemViewUrls[$item->id]); ?>"><?= EncodedHtmlString::encode($item->name); ?></a></td>
     <td><?= EncodedHtmlString::encode($item->label); ?></td>
     <td><?= EncodedHtmlString::encode($item->url); ?></td>
 </tr>

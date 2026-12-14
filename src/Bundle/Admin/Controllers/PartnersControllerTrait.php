@@ -14,12 +14,28 @@ use Nip\Controllers\Response\ResponsePayload;
  */
 trait PartnersControllerTrait
 {
-    use AbstractControllerTrait;
+    use AbstractControllerTrait {
+        indexPrepareItems as private prepareIndexLinks;
+    }
     use HasTenantControllerTrait;
+
+    protected function indexPrepareItems($items)
+    {
+        $this->prepareIndexLinks($items);
+        $logos = [];
+        foreach ($items as $item) {
+            $logos[$item->id] = $item->getLogoUrl();
+        }
+        $this->getView()->set('itemLogoUrls', $logos);
+
+        return $items;
+    }
 
     public function view()
     {
         parent::view();
+        $this->getView()->set('editUrl', $this->item->getEditURL());
+        $this->getView()->set('uploadURL', $this->item->compileURL('AsyncUploadGallery'));
         MediaModule::initAssets();
     }
 

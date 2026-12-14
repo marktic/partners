@@ -43,6 +43,35 @@ class AdminDetailViewsTest extends TestCase
 
             $view = new View();
             ViewUtility::registerViewPaths($view, 'admin');
+            $editor = $view->render('/mkt_partners-sites/modules/item/categories', [
+                'title' => 'Categories',
+                'sortUrl' => '/sort?id=7',
+                'addUrl' => '/add?id_site=7',
+                'addCategory' => 'Add category',
+                'addItem' => 'Add item',
+                'emptyItems' => 'Empty',
+                'sortError' => 'Save failed',
+                'groups' => [[
+                    'id' => 3,
+                    'name' => 'Gold & Silver',
+                    'editUrl' => '/category/edit',
+                    'viewUrl' => '/category/view',
+                    'addUrl' => '/item/add',
+                    'cards' => [[
+                        'id' => 42,
+                        'label' => '<Sponsor>',
+                        'partnerName' => 'Acme',
+                        'partnerUrl' => '/partner/view',
+                        'editUrl' => '/item/edit',
+                        'logo' => '/logo.png',
+                    ]],
+                ]],
+            ]);
+            foreach (['data-order-url="/sort?id=7"', 'data-category="3"', 'data-item="42"',
+                      'Gold &amp; Silver', '&lt;Sponsor&gt;', 'src="/logo.png"', 'href="/item/edit"'] as $value) {
+                self::assertStringContainsString($value, $editor);
+            }
+
             $cases = [
                 [
                     'mkt_partners-categories/modules/item/details',

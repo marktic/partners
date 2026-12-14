@@ -1,0 +1,7 @@
+{
+  "name": "marktic-partners",
+  "private": true,
+  "dependencies": {
+    "sortablejs": "^1.15.6"
+  }
+}

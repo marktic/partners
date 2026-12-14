@@ -6,26 +6,33 @@ namespace Marktic\Partners\Bundle\Admin\Controllers;
 
 use Marktic\Partners\Bundle\Admin\Forms\Categories\DetailsForm;
 use Marktic\Partners\SiteItems\Actions\Find\GetSiteItemsForCategory;
+use Marktic\Partners\Categories\Actions\SiteCategoryList;
 use Marktic\Partners\Utility\PartnersModels;
 
 trait CategoriesControllerTrait
 {
     use AbstractControllerTrait;
+    use Behaviours\HasCategoryEditor;
 
     public function view()
     {
         parent::view();
-
         $category = $this->item;
-        $siteItems = GetSiteItemsForCategory::for($category)->fetch();
+        $site = $category->id_site ? PartnersModels::sites()->findOne($category->id_site) : null;
+        $list = $site ? SiteCategoryList::forSite($site)
+            : new SiteCategoryList([$category], GetSiteItemsForCategory::for($category)->fetch());
+        $this->prepareCategoryEditor($list, (int) $site?->id);
+    }
 
-        $addParams = ['id_category' => $category->id];
-        if ($category->id_site) {
-            $addParams['id_site'] = $category->id_site;
+    public function addRedirect($item)
+    {
+        if ($this->payload()->getFormat() === 'modal') {
+            $this->payload()->withFormat('json');
+            $this->payload()->with('refresh', true);
+            return;
         }
 
-        $this->payload()->with('siteItems', $siteItems);
-        $this->payload()->with('addSiteItemUrl', PartnersModels::siteItems()->compileURL('Add', $addParams));
+        parent::addRedirect($item);
     }
 
     public function addNewModel()
