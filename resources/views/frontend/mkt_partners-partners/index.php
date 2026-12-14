@@ -1,6 +1,7 @@
 <?php
 
 use Marktic\Partners\Partners\Models\Partner;
+use Nip\Utility\EncodedHtmlString;
 
 /** @var Partner[] $items */
 ?>
@@ -13,12 +14,12 @@ use Marktic\Partners\Partners\Models\Partner;
         <?php $url = $item->url ?: ($item->metadata['website'] ?? null); ?>
         <div class="partner-item">
             <?php if ($logo): ?>
-                <?php if ($url): ?><a href="<?= htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener"><?php endif; ?>
-                    <img src="<?= htmlspecialchars((string) $logo, ENT_QUOTES, 'UTF-8'); ?>" alt="<?= htmlspecialchars((string) ($item->label ?: $item->name), ENT_QUOTES, 'UTF-8'); ?>" class="partner-logo" />
+                <?php if ($url): ?><a href="<?= EncodedHtmlString::encode($url); ?>" target="_blank" rel="noopener"><?php endif; ?>
+                    <img src="<?= EncodedHtmlString::encode($logo); ?>" alt="<?= EncodedHtmlString::encode($item->label ?: $item->name); ?>" class="partner-logo" />
                 <?php if ($url): ?></a><?php endif; ?>
             <?php else: ?>
-                <?php if ($url): ?><a href="<?= htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener"><?php endif; ?>
-                    <span class="partner-name"><?= htmlspecialchars((string) ($item->label ?: $item->name), ENT_QUOTES, 'UTF-8'); ?></span>
+                <?php if ($url): ?><a href="<?= EncodedHtmlString::encode($url); ?>" target="_blank" rel="noopener"><?php endif; ?>
+                    <span class="partner-name"><?= EncodedHtmlString::encode($item->label ?: $item->name); ?></span>
                 <?php if ($url): ?></a><?php endif; ?>
             <?php endif; ?>
         </div>

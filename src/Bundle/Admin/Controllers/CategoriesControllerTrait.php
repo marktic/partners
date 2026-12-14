@@ -6,6 +6,7 @@ namespace Marktic\Partners\Bundle\Admin\Controllers;
 
 use Marktic\Partners\Bundle\Admin\Forms\Categories\DetailsForm;
 use Marktic\Partners\SiteItems\Actions\Find\GetSiteItemsForCategory;
+use Marktic\Partners\Utility\PartnersModels;
 
 trait CategoriesControllerTrait
 {
@@ -18,7 +19,13 @@ trait CategoriesControllerTrait
         $category = $this->item;
         $siteItems = GetSiteItemsForCategory::for($category)->fetch();
 
+        $addParams = ['id_category' => $category->id];
+        if ($category->id_site) {
+            $addParams['id_site'] = $category->id_site;
+        }
+
         $this->payload()->with('siteItems', $siteItems);
+        $this->payload()->with('addSiteItemUrl', PartnersModels::siteItems()->compileURL('Add', $addParams));
     }
 
     public function addNewModel()

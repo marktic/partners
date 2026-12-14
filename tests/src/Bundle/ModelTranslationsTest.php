@@ -80,7 +80,7 @@ class ModelTranslationsTest extends TestCase
         self::assertSame('Save', $form->getButton('save')->getLabel());
     }
 
-    public function test_category_form_registers_site_options_before_selecting_the_model_site(): void
+    public function test_category_form_does_not_expose_site_selection(): void
     {
         $translator = $this->bootTranslator('en');
 
@@ -90,17 +90,12 @@ class ModelTranslationsTest extends TestCase
         $category->setManager($repository);
         $category->id_site = 1;
 
-        $form = new class extends CategoryDetailsForm {
-            protected function siteOptions(): array
-            {
-                return ['1' => 'Site One'];
-            }
-        };
+        $form = new CategoryDetailsForm();
         $form->setModel($category);
         $form->initializeIfNotInitialized();
 
-        self::assertSame(1, $form->getElement('id_site')->getValue());
-        self::assertSame('Site One', $form->getElement('id_site')->getOptions()[1]['label']);
+        self::assertFalse($form->hasElement('id_site'));
+        self::assertSame(1, $category->id_site);
         self::assertSame('number', $form->getElement('pos')->getType());
         self::assertSame(0, $form->getElement('pos')->getValue());
     }

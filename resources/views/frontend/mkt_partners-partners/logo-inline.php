@@ -1,6 +1,7 @@
 <?php
 
 use Marktic\Partners\Partners\Models\Partner;
+use Nip\Utility\EncodedHtmlString;
 
 /** @var Partner[] $items */
 ?>
@@ -9,8 +10,8 @@ use Marktic\Partners\Partners\Models\Partner;
         <?php $url = $item->url ?: ($item->metadata['website'] ?? null); ?>
         <?php $logo = $item->getLogoUrl(); ?>
         <?php if ($logo): ?>
-            <?php if ($url): ?><a href="<?= htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener"><?php endif; ?>
-                <img src="<?= htmlspecialchars((string) $logo, ENT_QUOTES, 'UTF-8'); ?>" alt="<?= htmlspecialchars((string) ($item->label ?: $item->name), ENT_QUOTES, 'UTF-8'); ?>" />
+            <?php if ($url): ?><a href="<?= EncodedHtmlString::encode($url); ?>" target="_blank" rel="noopener"><?php endif; ?>
+                <img src="<?= EncodedHtmlString::encode($logo); ?>" alt="<?= EncodedHtmlString::encode($item->label ?: $item->name); ?>" />
             <?php if ($url): ?></a><?php endif; ?>
         <?php endif; ?>
     <?php endforeach; ?>

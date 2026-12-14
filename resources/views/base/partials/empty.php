@@ -1,4 +1,7 @@
 <?php
+
+use Nip\Utility\EncodedHtmlString;
+
 /** @var string $message */
 ?>
-<p class="partners-empty"><?= htmlspecialchars((string) $message, ENT_QUOTES, 'UTF-8'); ?></p>
+<p class="partners-empty"><?= EncodedHtmlString::encode($message); ?></p>

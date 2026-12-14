@@ -2,19 +2,20 @@
 
 declare(strict_types=1);
 
+use Nip\Utility\EncodedHtmlString;
+
 $item = $item ?? $this->item;
 $model = $item->getManager();
-$escape = static fn ($value): string => htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
 <table class="details table table-striped">
     <tbody>
         <tr>
-            <td class="name"><?= $escape($model->getLabel('name')); ?>:</td>
-            <td class="value"><?= $escape($item->name); ?></td>
+            <td class="name"><?= EncodedHtmlString::encode($model->getLabel('name')); ?>:</td>
+            <td class="value"><?= EncodedHtmlString::encode($item->name); ?></td>
         </tr>
         <tr>
-            <td class="name"><?= $escape($model->getLabel('id_site')); ?>:</td>
-            <td class="value"><?= $escape($item->id_site); ?></td>
+            <td class="name"><?= EncodedHtmlString::encode($model->getLabel('id_site')); ?>:</td>
+            <td class="value"><?= EncodedHtmlString::encode($item->id_site); ?></td>
         </tr>
     </tbody>
 </table>

@@ -11,6 +11,7 @@ return [
     'mkt_partners-partners.messages.form.submit' => 'Salvează',
     'mkt_partners-partners.labels.id' => 'ID',
     'mkt_partners-partners.labels.uuid' => 'UUID',
+    'mkt_partners-partners.labels.logo' => 'Logo',
     'mkt_partners-partners.labels.name' => 'Nume',
     'mkt_partners-partners.labels.label' => 'Etichetă',
     'mkt_partners-partners.labels.url' => 'URL',
