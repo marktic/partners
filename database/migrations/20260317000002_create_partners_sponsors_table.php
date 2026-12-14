@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Phinx\Migration\AbstractMigration;
 
-final class CreatePartnersPartnersTable extends AbstractMigration
+final class CreatePartnersSponsorsTable extends AbstractMigration
 {
     public function change(): void
     {
