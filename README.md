@@ -42,6 +42,18 @@ host application's admin build. Load both bundles on site and category detail
 pages. The category editor uses SortableJS and admin-base's Bootstrap 5
 `modalForm` plugin and `#modalForm` markup.
 
+### Site preview links
+
+The Links card on the admin site page opens the frontend
+`mkt_partners-sites/preview` action in a new tab. Use
+`Marktic\Partners\Bundle\Frontend\Controllers\SitesControllerTrait` on the
+host's frontend sites controller. Configure `getModelFromRequest()` to resolve
+the site by `id` with the application's usual visibility checks. Include
+`resources/assets/scss/frontend.scss` in the frontend build.
+
+The `format` parameter accepts `grid` (default), `inline`, `list` and `carousel`.
+Inline and carousel previews include only partners with logos.
+
 ### Managing partners and categories
 
 Use the admin controller traits and forms described below to create, edit,

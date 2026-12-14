@@ -15,7 +15,9 @@ $edit = Html::encode(translator()->trans('edit'));
             <a href="<?= Html::encode($category['viewUrl']); ?>"><?= Html::encode($category['name']); ?></a>
         </h4>
         <a class="btn btn-sm btn-outline-secondary" href="<?= Html::encode($category['editUrl']); ?>"><?= $edit; ?></a>
-        <a class="btn btn-sm btn-outline-primary" href="<?= Html::encode($category['addUrl']); ?>"><?= Html::encode($addItem); ?></a>
+        <a class="btn btn-sm btn-outline-primary"
+           <?php if ($sortable): ?>data-bs-toggle="modalForm" data-bs-target="#modalForm"<?php endif; ?>
+           href="<?= Html::encode($category['addUrl']); ?>"><?= Html::encode($addItem); ?></a>
     </div>
     <div class="partner-items d-flex flex-wrap gap-3 p-3">
         <span class="partner-empty text-muted align-self-center"><?= Html::encode($emptyItems); ?></span>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Marktic\Partners\Bundle\Admin\Controllers;
 
 use Marktic\Partners\Bundle\Admin\Forms\SiteItems\DetailsForm;
+use Marktic\Partners\SiteItems\Actions\CategoryPartnerPicker;
 use Marktic\Partners\Utility\PartnersModels;
 
 trait SiteItemsControllerTrait
@@ -17,6 +18,41 @@ trait SiteItemsControllerTrait
     {
         parent::view();
         $this->getView()->set('editUrl', $this->item->getEditURL());
+    }
+
+    public function pick()
+    {
+        $request = $this->getRequest();
+        $site = $this->checkForeignModelFromRequest(PartnersModels::sites()->getController(), ['id_site', 'id']);
+        $category = PartnersModels::categories()->findOneByParams([
+            'where' => [['id_site = ?', $site->id], ['id = ?', $request->query->getInt('id_category')]],
+        ]);
+        if (!$category) {
+            $this->dispatchNotFoundResponse();
+            return;
+        }
+
+        $picker = CategoryPartnerPicker::forSite($site, $category);
+        $items = $this->getModelManager();
+        $error = null;
+        if ($request->isMethod('POST')) {
+            if ($request->isXmlHttpRequest() && $picker->add($request->request->all('partners'), $items)) {
+                $this->payload()->withFormat('json');
+                $this->payload()->with('refresh', true);
+                return;
+            }
+            $error = $items->getMessage('select_partners');
+        }
+
+        $this->payload()->withFormat('modal');
+        $this->payload()->with([
+            'categoryName' => $category->name,
+            'options' => $picker->options(),
+            'submitUrl' => $items->compileURL('pick', ['id_site' => $site->id, 'id_category' => $category->id]),
+            'submitLabel' => $items->getLabel('submit_partners'),
+            'emptyMessage' => $items->getMessage('no_partners'),
+            'error' => $error,
+        ]);
     }
 
     public function addNewModel()

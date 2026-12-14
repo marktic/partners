@@ -1,0 +1,53 @@
+.partner-site-preview {
+    img {
+        width: 100%;
+        max-width: 9rem;
+        height: 4.5rem;
+        object-fit: contain;
+    }
+
+    .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+        gap: 1rem;
+        text-align: center;
+        align-items: center;
+    }
+
+    .partner-logo-inline,
+    .partner-logo-carousel {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+
+        > * {
+            flex: 0 0 9rem;
+        }
+    }
+
+    .partner-logo-inline {
+        flex-wrap: wrap;
+    }
+
+    .partner-logo-list {
+        list-style: none;
+        padding: 0;
+
+        li {
+            padding: .5rem 0;
+        }
+    }
+
+    .partner-logo-carousel {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 1rem;
+
+        > * {
+            scroll-snap-align: start;
+            flex-basis: 40%;
+            max-width: 40%;
+            text-align: center;
+        }
+    }
+}

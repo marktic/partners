@@ -12,11 +12,12 @@ export default class SiteEditorManager {
     }
 
     initModal() {
-        const button = this.root.closest('section').querySelector('[data-bs-toggle="modalForm"]');
-        button?.addEventListener('click', () => {
+        this.root.closest('section').addEventListener('click', event => {
+            const button = event.target.closest('[data-bs-toggle="modalForm"]');
+            if (!button) return;
             const modal = window.jQuery(button.dataset.bsTarget);
             modal.find('.modal-title').text(button.textContent.trim());
-            modal.data('modalFormReloadOnHidden', true);
+            modal.data('modalFormReloadOnHidden', !this.root.contains(button));
         });
     }
 

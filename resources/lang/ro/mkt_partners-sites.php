@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'mkt_partners-sites.labels.links' => 'Linkuri',
+    'mkt_partners-sites.labels.preview_grid' => 'Previzualizare grilă',
+    'mkt_partners-sites.labels.preview_inline' => 'Previzualizare pe rând',
+    'mkt_partners-sites.labels.preview_list' => 'Previzualizare listă',
+    'mkt_partners-sites.labels.preview_carousel' => 'Previzualizare carusel',
+    'mkt_partners-sites.messages.preview_empty' => 'Nu există parteneri de afișat în acest format.',
     'mkt_partners-sites.labels.title' => 'Site-uri parteneri',
     'mkt_partners-sites.labels.title.singular' => 'Site partener',
     'mkt_partners-sites.labels.add' => 'Adaugă un site',

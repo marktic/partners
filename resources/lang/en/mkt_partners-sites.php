@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'mkt_partners-sites.labels.links' => 'Links',
+    'mkt_partners-sites.labels.preview_grid' => 'Preview grid',
+    'mkt_partners-sites.labels.preview_inline' => 'Preview inline',
+    'mkt_partners-sites.labels.preview_list' => 'Preview list',
+    'mkt_partners-sites.labels.preview_carousel' => 'Preview carousel',
+    'mkt_partners-sites.messages.preview_empty' => 'No partners to display in this format.',
     'mkt_partners-sites.labels.title' => 'Partner Sites',
     'mkt_partners-sites.labels.title.singular' => 'Partner Site',
     'mkt_partners-sites.labels.add' => 'Add site',

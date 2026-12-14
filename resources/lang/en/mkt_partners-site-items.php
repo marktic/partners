@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'mkt_partners-site-items.labels.add_partners' => 'Add partners',
+    'mkt_partners-site-items.labels.submit_partners' => 'Add',
+    'mkt_partners-site-items.messages.select_partners' => 'Select at least one available partner.',
+    'mkt_partners-site-items.messages.no_partners' => 'No more partners are available for this category.',
     'mkt_partners-site-items.labels.title' => 'Partner Site Items',
     'mkt_partners-site-items.labels.title.singular' => 'Partner Site Item',
     'mkt_partners-site-items.labels.add' => 'Add site item',

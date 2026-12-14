@@ -31,3 +31,23 @@
         }
     }
 }
+
+.partner-picker {
+    .list-group {
+        max-height: 50vh;
+    }
+
+    label {
+        cursor: pointer;
+
+        &:has(:checked) {
+            background: var(--bs-primary-bg-subtle, #e8f1ff);
+        }
+    }
+
+    img {
+        width: 4rem;
+        height: 2.5rem;
+        object-fit: contain;
+    }
+}

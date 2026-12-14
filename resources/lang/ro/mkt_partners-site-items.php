@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'mkt_partners-site-items.labels.add_partners' => 'Adaugă parteneri',
+    'mkt_partners-site-items.labels.submit_partners' => 'Adaugă',
+    'mkt_partners-site-items.messages.select_partners' => 'Selectează cel puțin un partener disponibil.',
+    'mkt_partners-site-items.messages.no_partners' => 'Nu mai sunt parteneri disponibili pentru această categorie.',
     'mkt_partners-site-items.labels.title' => 'Parteneri pe site-uri',
     'mkt_partners-site-items.labels.title.singular' => 'Partener pe site',
     'mkt_partners-site-items.labels.add' => 'Adaugă un partener pe site',

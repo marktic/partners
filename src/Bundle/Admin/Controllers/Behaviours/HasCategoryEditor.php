@@ -33,7 +33,9 @@ trait HasCategoryEditor
                 'name' => $category->name,
                 'viewUrl' => $category->getViewURL(),
                 'editUrl' => $category->getEditURL(),
-                'addUrl' => $items->compileURL('add', ['id_site' => $siteId, 'id_category' => $category->id]),
+                'addUrl' => $siteId
+                    ? $items->compileURL('pick', ['id_site' => $siteId, 'id_category' => $category->id])
+                    : $items->compileURL('add', ['id_category' => $category->id]),
                 'cards' => $cards,
             ];
         }
@@ -47,7 +49,7 @@ trait HasCategoryEditor
             'addCategory' => $categories->getLabel('add'),
             'emptyCategories' => $categories->getMessage('dnx'),
             'sortError' => $categories->getMessage('sort_error'),
-            'addItem' => $items->getLabel('add'),
+            'addItem' => $items->getLabel($siteId ? 'add_partners' : 'add'),
             'emptyItems' => $items->getMessage('dnx'),
         ]);
     }
